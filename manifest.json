@@ -1,0 +1,22 @@
+{
+  "name": "Cocktail Vault · 调酒秘方",
+  "short_name": "调酒秘方",
+  "description": "精选鸡尾酒配方，从经典到现代，每一杯都有故事",
+  "start_url": "/cocktail-app/index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0c0a09",
+  "background_color": "#0c0a09",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

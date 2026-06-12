@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Cocktail Vault · 调酒秘方</title>
+<meta name="description" content="精选鸡尾酒配方，从经典到现代，每一杯都有故事">
+<meta name="theme-color" content="#0c0a09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="调酒秘方">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍸</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+
+:root {
+  --bg-deep: #0c0a09;
+  --bg-card: #1a1512;
+  --bg-card-hover: #221c18;
+  --gold: #c8a45c;
+  --gold-bright: #e0c37a;
+  --gold-dim: #8b723a;
+  --amber: #d4874e;
+  --burgundy: #6b2c3a;
+  --cream: #f0e6d3;
+  --text-primary: #f0e6d3;
+  --text-secondary: #a89880;
+  --text-muted: #6b5f50;
+  --border: #2a2218;
+  --border-active: #5a4a30;
+  --glass-bg: rgba(26,21,18,0.85);
+  --glass-border: rgba(200,164,92,0.15);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.5), 0 1px 2px rgba(200,164,92,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.7), 0 2px 8px rgba(200,164,92,0.1);
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  background: var(--bg-deep);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Subtle grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ========== HEADER ========== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, var(--bg-deep) 60%, transparent);
+  padding: 16px 20px 12px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #2a1a0a, #1a0f05);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.logo-icon::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  right: 6px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.logo-text small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-actions { display: flex; gap: 8px; }
+
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  position: relative;
+}
+.icon-btn:active { transform: scale(0.92); background: var(--bg-card-hover); }
+.icon-btn.active { color: var(--gold); border-color: var(--gold-dim); }
+.icon-btn .badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 18px; height: 18px;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* ========== SEARCH ========== */
+.search-wrap {
+  position: relative;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 13px 44px 13px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+  outline: none;
+}
+.search-wrap input::placeholder { color: var(--text-muted); }
+.search-wrap input:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(200,164,92,0.08);
+}
+.search-icon {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+/* ========== CATEGORY CHIPS ========== */
+.categories {
+  display: flex;
+  gap: 8px;
+  padding: 4px 20px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent);
+}
+.categories::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+.chip:active { transform: scale(0.95); }
+.chip.active {
+  background: linear-gradient(135deg, #2a1a08, #1a0f05);
+  border-color: var(--gold-dim);
+  color: var(--gold-bright);
+  box-shadow: 0 2px 12px rgba(200,164,92,0.12);
+}
+
+/* ========== COCKTAIL GRID ========== */
+.cocktail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 16px 120px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+  animation: cardIn 0.5s var(--transition-slow) both;
+  position: relative;
+}
+.card:active { transform: scale(0.96); }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-glass {
+  height: 100px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+.card-glass::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: linear-gradient(to top, var(--bg-card), transparent);
+  z-index: 1;
+}
+
+.glass-emoji {
+  font-size: 48px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  transition: transform var(--transition-slow);
+}
+.card:hover .glass-emoji { transform: translateY(-4px) scale(1.05); }
+
+.card-body { padding: 0 14px 14px; position: relative; }
+
+.card-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-body .meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-body .meta .strength {
+  display: flex;
+  gap: 2px;
+}
+.card-body .meta .strength .dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--border-active);
+}
+.card-body .meta .strength .dot.filled { background: var(--gold); }
+
+.card .fav-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  z-index: 5;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.card .fav-btn.faved { color: var(--burgundy); background: rgba(107,44,58,0.5); }
+
+/* Card color themes */
+.card:nth-child(5n+1) .card-glass { background: linear-gradient(160deg, #1a2a1a 0%, #0d1a0d 40%, var(--bg-card) 100%); }
+.card:nth-child(5n+2) .card-glass { background: linear-gradient(160deg, #2a1a1a 0%, #1a0d0d 40%, var(--bg-card) 100%); }
+.card:nth-child(5n+3) .card-glass { background: linear-gradient(160deg, #1a1a2a 0%, #0d0d1a 40%, var(--bg-card) 100%); }
+.card:nth-child(5n+4) .card-glass { background: linear-gradient(160deg, #2a2418 0%, #1a1408 40%, var(--bg-card) 100%); }
+.card:nth-child(5n+5) .card-glass { background: linear-gradient(160deg, #1a2022 0%, #0d1416 40%, var(--bg-card) 100%); }
+
+/* ========== DETAIL MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow-y: auto;
+  animation: slideUp 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+  box-shadow: var(--shadow-lg);
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--border-active);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+.modal-hero {
+  padding: 20px 24px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero-emoji {
+  font-size: 56px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+  flex-shrink: 0;
+}
+
+.modal-hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.15;
+}
+
+.modal-hero .tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.modal-hero .tags span {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(200,164,92,0.1);
+  color: var(--gold);
+  border: 1px solid rgba(200,164,92,0.2);
+  font-weight: 500;
+}
+
+.modal-content { padding: 20px 24px 32px; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 24px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title:first-child { margin-top: 0; }
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.ingredient-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.02);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--border-active);
+}
+
+.ingredient-item .amount {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--gold-bright);
+  min-width: 60px;
+  font-variant-numeric: tabular-nums;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ingredient-item .name {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.steps-list { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+
+.step-item {
+  display: flex;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(200,164,92,0.06);
+}
+
+.step-text { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; padding-top: 2px; }
+
+.glassware-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(200,164,92,0.04);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ========== FAVORITES PANEL ========== */
+.favorites-panel {
+  position: fixed;
+  top: 0; right: 0;
+  width: 100%; max-width: 420px;
+  height: 100dvh;
+  z-index: 300;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform var(--transition-slow);
+  display: flex;
+  flex-direction: column;
+}
+.favorites-panel.open { transform: translateX(0); }
+
+.fav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fav-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+.fav-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background var(--transition);
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.fav-item:active { background: rgba(255,255,255,0.03); }
+
+.fav-item .fav-emoji { font-size: 32px; flex-shrink: 0; }
+
+.fav-item .fav-info { flex: 1; min-width: 0; }
+.fav-item .fav-info h4 { font-size: 0.9rem; color: var(--text-primary); font-weight: 600; }
+.fav-item .fav-info .fav-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+.fav-item .remove-fav {
+  background: none; border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  transition: color var(--transition);
+}
+.fav-item .remove-fav:active { color: var(--burgundy); }
+
+.fav-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60%;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 40px;
+}
+.fav-empty .empty-icon { font-size: 56px; margin-bottom: 16px; opacity: 0.5; }
+.fav-empty p { font-size: 0.9rem; }
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--gold);
+  color: #0c0a09;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 500;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========== BACKDROP ========== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 250;
+  animation: fadeIn 0.25s ease;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (min-width: 480px) {
+  .cocktail-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 20px 120px; }
+}
+
+@media (min-width: 768px) {
+  body {
+    display: flex;
+    justify-content: center;
+  }
+  .app-container {
+    max-width: 480px;
+    width: 100%;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    min-height: 100dvh;
+    position: relative;
+  }
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">🍸</div>
+        <div class="logo-text">Cocktail Vault<small>调酒秘方</small></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnFavs" onclick="toggleFavorites()" aria-label="收藏夹">
+          ❤️
+          <span class="badge" id="favCount" style="display:none">0</span>
+        </button>
+        <button class="icon-btn" id="btnRandom" onclick="randomCocktail()" aria-label="随机推荐">🎲</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="搜索鸡尾酒…" oninput="filterCocktails()">
+      <span class="search-icon">🔍</span>
+    </div>
+  </header>
+
+  <!-- Category Chips -->
+  <div class="categories" id="categoryChips"></div>
+
+  <!-- Cocktail Grid -->
+  <div class="cocktail-grid" id="cocktailGrid"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Favorites Panel -->
+  <div class="favorites-panel" id="favoritesPanel">
+    <div class="fav-header">
+      <h3>❤️ 我的收藏</h3>
+      <button class="icon-btn" onclick="toggleFavorites()" style="border:none;">✕</button>
+    </div>
+    <div class="fav-list" id="favList"></div>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" style="display:none" onclick="closeAll()"></div>
+
+</div>
+
+<script>
+// ==================== DATA ====================
+const COCKTAILS = [
+  {
+    id: 1,
+    name: "Old Fashioned",
+    nameCN: "古典鸡尾酒",
+    emoji: "🥃",
+    category: "classic",
+    tags: ["经典", "烈酒"],
+    strength: 4,
+    glass: "Old Fashioned 杯 (Rock Glass)",
+    ingredients: [
+      { amount: "60 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "1 块", name: "方糖" },
+      { amount: "2-3 滴", name: "安哥斯图拉苦精 (Angostura Bitters)" },
+      { amount: "少许", name: "苏打水" },
+      { amount: "1 片", name: "橙皮 (装饰)" }
+    ],
+    steps: [
+      "在杯底放入方糖，滴上苦精",
+      "加少许苏打水，用捣棒将糖捣碎溶解",
+      "加入大块冰块，倒入波本威士忌",
+      "轻轻搅拌约 20-30 秒至充分冷却融合",
+      "用橙皮扭一下释放精油，放入杯中作装饰"
+    ],
+    story: "如果世界上只剩下一杯鸡尾酒，那一定是 Old Fashioned。它的历史可以追溯到 1806 年——那一年，「Cocktail」这个词首次在纽约报纸《The Balance and Columbian Repository》上被定义：「一种由烈酒、糖、水和苦精组成的刺激性饮品。」而这正是 Old Fashioned 的配方。19 世纪末，调酒师们开始往鸡尾酒里加各种甜酒、利口酒和果汁，有些人觉得太过花哨，开始要求「按老式方法给我调」（Make it the old-fashioned way）。就这样，Old Fashioned 得名。它没有花哨的技巧，也不需要复杂的成分，只有威士忌、糖、苦精和水——这是鸡尾酒的「原点」，也是检验一个调酒师基本功的终极试题。很多人说，到了一家新酒吧，先点一杯 Old Fashioned。如果调酒师做得好，其他的也不会差。"
+  },
+  {
+    id: 2,
+    name: "Margarita",
+    nameCN: "玛格丽特",
+    emoji: "🍹",
+    category: "classic",
+    tags: ["经典", "龙舌兰", "酸甜"],
+    strength: 3,
+    glass: "玛格丽特杯 (Margarita Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "龙舌兰酒 (Tequila Blanco)" },
+      { amount: "22 ml", name: "橙皮利口酒 (Cointreau / Triple Sec)" },
+      { amount: "22 ml", name: "新鲜青柠汁" },
+      { amount: "适量", name: "盐 (杯口装饰)" },
+      { amount: "1 片", name: "青柠角 (装饰)" }
+    ],
+    steps: [
+      "用青柠角擦拭杯口边缘，在盐盘上蘸一圈盐边",
+      "将龙舌兰、橙皮利口酒和青柠汁倒入雪克壶",
+      "加入冰块，用力摇和 12-15 秒",
+      "双重过滤倒入准备好的玛格丽特杯中",
+      "青柠角装饰杯口"
+    ],
+    story: "玛格丽特的起源有不下五种说法，流传最广的一个充满浪漫与悲剧：1938 年墨西哥蒂华纳，调酒师 Carlos 'Danny' Herrera 爱上了美丽的舞者 Marjorie King。她对大多数烈酒过敏，唯独龙舌兰不会。Herrera 把龙舌兰、橙皮利口酒和青柠汁摇在一起，加了一圈盐边——既为了装饰，也为了平衡酒精的刺激——这杯酒以她的名字 Margarita 命名了。另一个版本则说它是 1940 年代得克萨斯州社交名流 Margarita Sames 在阿卡普尔科的别墅派对上发明的，客人里有希尔顿酒店的老板，他把配方带回了酒店。无论真相如何，Margarita 如今是全球点单量最高的鸡尾酒之一，龙舌兰的植物气息、青柠的明亮酸度和盐边的微咸构成了完美的味觉三角形。"
+  },
+  {
+    id: 3,
+    name: "Mojito",
+    nameCN: "莫吉托",
+    emoji: "🍃",
+    category: "refreshing",
+    tags: ["清爽", "薄荷", "朗姆"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "10 片", name: "新鲜薄荷叶" },
+      { amount: "2 茶匙", name: "白砂糖" },
+      { amount: "适量", name: "苏打水" },
+      { amount: "适量", name: "碎冰" }
+    ],
+    steps: [
+      "在高球杯中放入薄荷叶、糖和青柠汁",
+      "用捣棒轻轻按压薄荷叶（不要捣碎，只释放香气）",
+      "加入碎冰至八分满，倒入朗姆酒",
+      "用吧勺轻轻提拉混合",
+      "补满碎冰，加苏打水至满杯",
+      "薄荷枝和青柠角装饰"
+    ],
+    story: "1586 年，英国探险家 Francis Drake 爵士的船队停靠哈瓦那时，船员们饱受痢疾和坏血病之苦。当地土著用 Aguardiente（甘蔗烧酒，朗姆酒的前身）、青柠汁、薄荷叶和糖制成了一种「药」。近 300 年后，这个「药方」演变成了 Mojito。欧内斯特·海明威（Ernest Hemingway）在哈瓦那的 La Bodeguita del Medio 酒吧爱上了它，并在墙上写下：「我的 Mojito 在 La Bodeguita，我的 Daiquiri 在 El Floridita。」（My mojito in La Bodeguita, my daiquiri in El Floridita.）一杯好的 Mojito 拒绝偷懒：薄荷必须是新鲜的，糖必须完全溶解，碎冰必须堆到杯口，朗姆酒必须够量。古巴的灵魂，在薄荷叶的每一道脉络里流淌。"
+  },
+  {
+    id: 4,
+    name: "Martini",
+    nameCN: "马天尼",
+    emoji: "🍸",
+    category: "classic",
+    tags: ["经典", "优雅", "烈酒"],
+    strength: 5,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "60 ml", name: "金酒 (Gin) 或伏特加 (Vodka)" },
+      { amount: "10 ml", name: "干味美思 (Dry Vermouth)" },
+      { amount: "1 颗", name: "橄榄 或 柠檬皮卷 (装饰)" }
+    ],
+    steps: [
+      "将马天尼杯提前冰镇",
+      "在搅拌杯中加满冰块，倒入金酒和干味美思",
+      "用吧勺搅拌约 30 秒至充分冷却",
+      "过滤倒入冰镇的马天尼杯中",
+      "放入橄榄，或扭柠檬皮释放精油后放入"
+    ],
+    story: "丘吉尔喝马天尼的方式是把冰镇的干金酒倒入杯中，对着放味美思的瓶子方向看一看——不，他甚至不怎么「看」，大约是朝着意大利的方向点点头就够了。这个笑话概括了马天尼的进化史：一个世纪以来，金酒和味美思的比例从 1:1 逐渐变成了 6:1 甚至 10:1。关于它的起源众说纷纭，最可靠的说法是它诞生于加州 Martinez 镇淘金热时期的酒吧里，后来随着铁路传到纽约，演变成了「Martini」。但真正把马天尼推向神坛的是禁酒令时期的「非法饮酒文化」——在隐蔽的地下酒吧（Speakeasy）里，端着一杯清澈冰冷的马天尼是摩登和反叛的象征。V 形杯的设计据说就是为了方便你在跳舞时不会洒出来。而 007 的「Shaken, not stirred」更让它成为流行文化图腾——虽然真正的马天尼行家会告诉你：搅拌才是正道，摇和会产生气泡和碎冰碎片，破坏了清澈丝滑的口感。但谁会和詹姆斯·邦德争论呢？"
+  },
+  {
+    id: 5,
+    name: "Piña Colada",
+    nameCN: "椰林飘香",
+    emoji: "🥥",
+    category: "tropical",
+    tags: ["热带", "椰奶", "朗姆"],
+    strength: 2,
+    glass: "飓风杯 (Hurricane Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "30 ml", name: "椰奶 (Coconut Cream)" },
+      { amount: "60 ml", name: "新鲜菠萝汁" },
+      { amount: "适量", name: "碎冰" },
+      { amount: "1 块", name: "菠萝角 (装饰)" }
+    ],
+    steps: [
+      "将朗姆酒、椰奶、菠萝汁和碎冰倒入搅拌机",
+      "高速搅拌至顺滑冰沙状",
+      "倒入飓风杯中",
+      "菠萝角和樱桃装饰，插上吸管"
+    ],
+    story: "波多黎各的国酒，一口下去就是加勒比海滩的阳光。"
+  },
+  {
+    id: 6,
+    name: "Negroni",
+    nameCN: "内格罗尼",
+    emoji: "🍊",
+    category: "classic",
+    tags: ["经典", "苦甜", "金酒"],
+    strength: 4,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "30 ml", name: "金酒 (Gin)" },
+      { amount: "30 ml", name: "甜味美思 (Sweet Vermouth)" },
+      { amount: "30 ml", name: "金巴利 (Campari)" },
+      { amount: "1 片", name: "橙片 (装饰)" }
+    ],
+    steps: [
+      "在古典杯中放入大块冰块",
+      "依次倒入金酒、甜味美思和金巴利",
+      "轻轻搅拌混合",
+      "橙片装饰"
+    ],
+    story: "1919 年佛罗伦萨的 Caffè Casoni 酒吧，Count Camillo Negroni 伯爵是一位周游世界的绅士——他在伦敦做过牛仔竞技表演，在美国当过赌徒。伯爵厌倦了他的常点——Americano（金巴利+甜味美思+苏打水），于是让调酒师 Forsco Scarselli 用金酒替代苏打水，让它「更强一些」。Scarselli 照做了，用一片橙子代替了传统的柠檬皮装饰以区别于 Americano，Negroni 就此诞生。它不仅是三元素的完美平衡，也成为了意大利「开胃酒」（Aperitivo）文化的精神图腾。Negroni 有一种独特的魅力：第一口你觉得太苦，第三口你觉得还行，第五口你就再也离不开它了——就像一个需要时间才能理解的朋友。每年六月的「Negroni Week」全球数千家酒吧参与，为慈善机构募集资金。一杯酒能改变世界吗？也许不能，但 Negroni 在努力。"
+  },
+  {
+    id: 7,
+    name: "Daiquiri",
+    nameCN: "黛克瑞",
+    emoji: "🍋",
+    category: "classic",
+    tags: ["经典", "朗姆", "酸甜"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "22 ml", name: "新鲜青柠汁" },
+      { amount: "15 ml", name: "简单糖浆 (Simple Syrup)" }
+    ],
+    steps: [
+      "将所有材料倒入雪克壶",
+      "加满冰块，用力摇和 12-15 秒",
+      "双重过滤倒入冰镇的鸡尾酒杯中",
+      "青柠片装饰"
+    ],
+    story: "1898 年美西战争期间，美国矿业工程师 Jennings Cox 在古巴 Daiquirí 海滩附近管理一座铁矿。他招待来访的客人时发现金酒用完了，灵机一动用当地最丰富的烈酒——白朗姆酒——搭配青柠汁和糖调制了一剂消暑饮品。客人们喝后大为赞赏，问叫什么名字，Cox 随口说：「Daiquiri。」海明威在哈瓦那最爱的酒吧 El Floridita 将 Daiquiri 推向了极致——那里的调酒师 Constante Ribalaigua 创造了冻黛克瑞（Frozen Daiquiri），还发明了 Papa Doble 版本（双份朗姆、不加糖，专为海明威定制——因为他有糖尿病）。海明威曾经一顿喝下 16 杯 Papa Doble。Daiquiri 是所有酸酒类鸡尾酒的基石：朗姆+青柠+糖，简单到只有三个词，做到完美却需要一生的练习。"
+  },
+  {
+    id: 8,
+    name: "Whiskey Sour",
+    nameCN: "威士忌酸",
+    emoji: "🥃",
+    category: "classic",
+    tags: ["经典", "威士忌", "酸甜"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "15 ml", name: "简单糖浆" },
+      { amount: "15 ml", name: "蛋清 (可选)" },
+      { amount: "少许", name: "安哥斯图拉苦精" }
+    ],
+    steps: [
+      "如使用蛋清：先不加冰 Dry Shake 15 秒（乳化蛋清）",
+      "加入冰块，再次摇和 12-15 秒",
+      "过滤倒入加冰的古典杯中",
+      "滴几滴苦精在泡沫表面，用牙签划出花纹"
+    ],
+    story: "1872 年，Elliott Stubb 在秘鲁的伊基克港一家酒吧里开创性地把柠檬汁和糖加入了威士忌。「Sour」（酸）这个品类由此诞生——它不仅是 Whiskey Sour，更是后来的 Daiquiri、Sidecar、Margarita、甚至一切「烈酒+柑橘+甜味」鸡尾酒的总模板。皇家海军的水手们特别喜欢这种饮料，柑橘中含有维生素 C，能对抗长期海上航行的坏血病。到了禁酒令时期，加蛋清的做法在美国的地下酒吧流行起来——蛋清被摇打成绵密的蛋白霜，像一层白云漂浮在杯口。一杯拥有完美泡沫的 Whiskey Sour 是调酒师技术的里程牌：泡沫应该足够厚实，厚到能在上面漂浮几滴苦精而不会沉下去。"
+  },
+  {
+    id: 9,
+    name: "Aperol Spritz",
+    nameCN: "阿佩罗气泡",
+    emoji: "🫧",
+    category: "refreshing",
+    tags: ["清爽", "低酒精", "气泡"],
+    strength: 1,
+    glass: "葡萄酒杯 (Wine Glass)",
+    ingredients: [
+      { amount: "60 ml", name: "普洛赛克起泡酒 (Prosecco)" },
+      { amount: "45 ml", name: "阿佩罗 (Aperol)" },
+      { amount: "30 ml", name: "苏打水" },
+      { amount: "1 片", name: "橙片 (装饰)" }
+    ],
+    steps: [
+      "在大葡萄酒杯中加满冰块",
+      "依次倒入普洛赛克、阿佩罗和苏打水",
+      "轻轻搅拌一次",
+      "橙片装饰"
+    ],
+    story: "意大利人的夏日必备，午后的广场上到处都是这抹明亮的橙色。"
+  },
+  {
+    id: 10,
+    name: "Espresso Martini",
+    nameCN: "浓缩咖啡马天尼",
+    emoji: "☕",
+    category: "modern",
+    tags: ["现代", "咖啡", "伏特加"],
+    strength: 4,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "伏特加 (Vodka)" },
+      { amount: "30 ml", name: "浓缩咖啡 (Espresso, 冷却)" },
+      { amount: "15 ml", name: "咖啡利口酒 (Kahlúa)" },
+      { amount: "8 ml", name: "简单糖浆" },
+      { amount: "3 颗", name: "咖啡豆 (装饰)" }
+    ],
+    steps: [
+      "将所有液体材料倒入雪克壶",
+      "加满冰块，用力摇和 15-18 秒（越长泡沫越丰富）",
+      "双重过滤倒入冰镇马天尼杯中",
+      "三颗咖啡豆漂浮在泡沫上作装饰"
+    ],
+    story: "1980 年代伦敦传奇 bartender Dick Bradsell 为一位名模所作：「Wake me up, then fuck me up。」"
+  },
+  {
+    id: 11,
+    name: "Cosmopolitan",
+    nameCN: "大都会",
+    emoji: "🍷",
+    category: "modern",
+    tags: ["现代", "伏特加", "蔓越莓"],
+    strength: 3,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "柠檬味伏特加 (Citron Vodka)" },
+      { amount: "22 ml", name: "橙皮利口酒 (Cointreau)" },
+      { amount: "30 ml", name: "蔓越莓汁 (Cranberry Juice)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "1 片", name: "橙皮卷 (装饰)" }
+    ],
+    steps: [
+      "将所有液体材料倒入雪克壶",
+      "加满冰块，用力摇和 12 秒",
+      "过滤倒入冰镇的马天尼杯中",
+      "用橙皮扭一下释放精油，放入杯中"
+    ],
+    story: "因《欲望都市》风靡全球，粉红色的都市夜晚。"
+  },
+  {
+    id: 12,
+    name: "Mai Tai",
+    nameCN: "迈泰",
+    emoji: "🏝️",
+    category: "tropical",
+    tags: ["热带", "朗姆", "果味"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "30 ml", name: "陈年朗姆酒 (Aged Rum)" },
+      { amount: "30 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "15 ml", name: "橙皮利口酒 (Orange Curaçao)" },
+      { amount: "22 ml", name: "新鲜青柠汁" },
+      { amount: "10 ml", name: "杏仁糖浆 (Orgeat Syrup)" },
+      { amount: "1 枝", name: "薄荷枝 (装饰)" }
+    ],
+    steps: [
+      "将所有液体材料倒入雪克壶",
+      "加满碎冰，用力摇和 10 秒",
+      "连冰倒入古典杯中",
+      "薄荷枝拍醒后插入，青柠壳装饰"
+    ],
+    story: "「Mai Tai」在大溪地语中意为「棒极了」——这是 1944 年 Trader Vic 的杰作。"
+  },
+  {
+    id: 13,
+    name: "Moscow Mule",
+    nameCN: "莫斯科骡子",
+    emoji: "🫚",
+    category: "refreshing",
+    tags: ["清爽", "姜味", "伏特加"],
+    strength: 2,
+    glass: "铜杯 (Copper Mug)",
+    ingredients: [
+      { amount: "45 ml", name: "伏特加 (Vodka)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "120 ml", name: "姜汁啤酒 (Ginger Beer)" },
+      { amount: "1 角", name: "青柠角 (装饰)" }
+    ],
+    steps: [
+      "在铜杯中加满冰块",
+      "倒入伏特加和青柠汁",
+      "加姜汁啤酒至满杯",
+      "轻轻搅拌，青柠角装饰"
+    ],
+    story: "标志性的铜杯让这杯酒手感冰爽，姜的辛辣与伏特加的纯净是绝配。"
+  },
+  {
+    id: 14,
+    name: "Clover Club",
+    nameCN: "三叶草俱乐部",
+    emoji: "🌿",
+    category: "classic",
+    tags: ["经典", "金酒", "覆盆子"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "新鲜柠檬汁" },
+      { amount: "15 ml", name: "覆盆子糖浆 (Raspberry Syrup)" },
+      { amount: "15 ml", name: "蛋清" }
+    ],
+    steps: [
+      "所有材料不加冰 Dry Shake 15 秒",
+      "加冰再次摇和 12 秒",
+      "双重过滤倒入冰镇的鸡尾酒杯中",
+      "可用覆盆子或可食用花装饰"
+    ],
+    story: "禁酒令前的经典，覆盆子的粉红色配上丝滑的泡沫，优雅至极。"
+  },
+  {
+    id: 15,
+    name: "Penicillin",
+    nameCN: "盘尼西林",
+    emoji: "🫚",
+    category: "modern",
+    tags: ["现代", "威士忌", "姜味", "烟熏"],
+    strength: 4,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "调和苏格兰威士忌 (Blended Scotch)" },
+      { amount: "8 ml", name: "泥煤威士忌 (Islay Scotch, 漂浮)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "22 ml", name: "蜂蜜姜糖浆 (Honey-Ginger Syrup)" }
+    ],
+    steps: [
+      "将调和威士忌、柠檬汁和蜂蜜姜糖浆倒入雪克壶",
+      "加冰摇和 12 秒",
+      "过滤倒入加冰的古典杯中",
+      "用吧勺背面轻轻将泥煤威士忌漂浮在表面",
+      "糖渍姜片装饰"
+    ],
+    story: "2005 年诞生于纽约 Milk & Honey，现代鸡尾酒的里程碑。泥煤威士忌的烟熏是点睛之笔。"
+  },
+  {
+    id: 16,
+    name: "Gin Basil Smash",
+    nameCN: "金酒罗勒碎",
+    emoji: "🌿",
+    category: "refreshing",
+    tags: ["清爽", "草本", "金酒"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "15 ml", name: "简单糖浆" },
+      { amount: "8-10 片", name: "新鲜罗勒叶" }
+    ],
+    steps: [
+      "将罗勒叶放入雪克壶底部，加入糖浆",
+      "用捣棒轻轻按压罗勒叶释放香气",
+      "加入金酒、柠檬汁和冰块",
+      "用力摇和 12 秒",
+      "双重过滤倒入加冰的古典杯中",
+      "罗勒叶拍醒后装饰"
+    ],
+    story: "2008 年德国 bartender Jörg Meyer 的创作，新鲜罗勒的草本清香令人惊艳。"
+  },
+  {
+    id: 17,
+    name: "French 75",
+    nameCN: "法兰西 75",
+    emoji: "🥂",
+    category: "classic",
+    tags: ["经典", "香槟", "优雅"],
+    strength: 3,
+    glass: "香槟杯 (Champagne Flute)",
+    ingredients: [
+      { amount: "30 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "新鲜柠檬汁" },
+      { amount: "10 ml", name: "简单糖浆" },
+      { amount: "60 ml", name: "香槟或干型起泡酒" },
+      { amount: "1 条", name: "柠檬皮卷 (装饰)" }
+    ],
+    steps: [
+      "将金酒、柠檬汁和糖浆倒入雪克壶加冰摇和",
+      "过滤倒入香槟杯中",
+      "缓缓倒入香槟至满杯",
+      "柠檬皮卷装饰"
+    ],
+    story: "以一战时法国 75mm 野战炮命名——这杯酒喝起来像被炮轰一样爽快。"
+  },
+  {
+    id: 18,
+    name: "Pornstar Martini",
+    nameCN: "艳星马天尼",
+    emoji: "⭐",
+    category: "modern",
+    tags: ["现代", "百香果", "伏特加"],
+    strength: 3,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "香草伏特加 (Vanilla Vodka)" },
+      { amount: "15 ml", name: "百香果利口酒 (Passion Fruit Liqueur)" },
+      { amount: "30 ml", name: "百香果泥 (Passion Fruit Purée)" },
+      { amount: "15 ml", name: "青柠汁" },
+      { amount: "60 ml", name: "普洛赛克 (Prosecco, 侧杯)" }
+    ],
+    steps: [
+      "将伏特加、百香果利口酒、百香果泥和青柠汁倒入雪克壶",
+      "加冰用力摇和 12 秒",
+      "过滤倒入冰镇马天尼杯中",
+      "半个百香果浮在表面装饰",
+      "旁边配一小杯冰镇普洛赛克"
+    ],
+    story: "英国最受欢迎的现代鸡尾酒之一，酸酸甜甜的百香果炸弹。先喝一口酒，再啜一口香槟。"
+  },
+  {
+    id: 19,
+    name: "Caipirinha",
+    nameCN: "卡琵莉亚",
+    emoji: "🇧🇷",
+    category: "refreshing",
+    tags: ["清爽", "巴西", "甘蔗酒"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "60 ml", name: "卡莎萨 (Cachaça)" },
+      { amount: "1 个", name: "青柠 (切角)" },
+      { amount: "2 茶匙", name: "砂糖 (或红糖)" },
+      { amount: "适量", name: "碎冰" }
+    ],
+    steps: [
+      "青柠去两端，切成 8 个小角",
+      "将青柠角和糖放入古典杯中",
+      "用捣棒用力按压青柠角，挤出汁水并与糖混合",
+      "加满碎冰，倒入卡莎萨",
+      "搅拌均匀即可"
+    ],
+    story: "巴西的国饮，简单原始。用甘蔗酿的卡莎萨带来独特的草本甜味。"
+  },
+  {
+    id: 20,
+    name: "Dark 'n Stormy",
+    nameCN: "暗黑风暴",
+    emoji: "⛈️",
+    category: "classic",
+    tags: ["经典", "朗姆", "姜味"],
+    strength: 3,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "60 ml", name: "黑朗姆酒 (Dark Rum / Gosling's)" },
+      { amount: "120 ml", name: "姜汁啤酒 (Ginger Beer)" },
+      { amount: "15 ml", name: "青柠汁 (可选)" },
+      { amount: "1 角", name: "青柠角 (装饰)" }
+    ],
+    steps: [
+      "高球杯中加满冰块",
+      "倒入姜汁啤酒至七分满",
+      "缓缓沿杯壁倒入黑朗姆酒，形成分层「风暴云」效果",
+      "挤入青柠汁，青柠角装饰"
+    ],
+    story: "百慕大群岛的「国饮」，但这里有个严肃的法律问题：Gosling Brothers 公司拥有「Dark 'n Stormy」的商标——只有在百慕大生产、用 Gosling's Black Seal 黑朗姆和 Gosling's Stormy Ginger Beer 调制的，才能合法地叫这个名字。其他朗姆酒调制的只能叫「Dark & Stormy」，差一个字母也不行。这杯酒的起源跟百慕大的航海文化密不可分——19 世纪末，百慕大造船厂的工人和皇家海军的水手们用本地朗姆酒混合姜汁啤酒（当时被认为有药用价值）来抵抗海风带来的风寒。黑色的朗姆酒缓缓注入金黄的姜汁啤酒中，翻涌的深色酒液看起来就像暴风雨来临前的乌云——于是「Dark 'n Stormy」这个诗意的名字应运而生。百慕大人常说：有多少艘帆船经过百慕大三角，就有多少杯 Dark 'n Stormy 被喝掉。"
+  },
+  {
+    id: 21,
+    name: "Paloma",
+    nameCN: "帕洛玛",
+    emoji: "🩷",
+    category: "refreshing",
+    tags: ["清爽", "龙舌兰", "西柚"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "龙舌兰酒 (Tequila Blanco)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "90 ml", name: "西柚苏打水 (Grapefruit Soda)" },
+      { amount: "少许", name: "盐" },
+      { amount: "1 瓣", name: "西柚角 (装饰)" }
+    ],
+    steps: [
+      "高球杯杯口抹盐边",
+      "加满冰块，倒入龙舌兰和青柠汁",
+      "加西柚苏打水至满杯",
+      "轻轻搅拌，西柚角装饰"
+    ],
+    story: "在墨西哥，Paloma 比 Margarita 更受欢迎——这是当地人真正爱喝的龙舌兰鸡尾酒。"
+  },
+  {
+    id: 22,
+    name: "Boulevardier",
+    nameCN: "花花公子",
+    emoji: "🥃",
+    category: "classic",
+    tags: ["经典", "威士忌", "苦甜"],
+    strength: 4,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "22 ml", name: "甜味美思 (Sweet Vermouth)" },
+      { amount: "22 ml", name: "金巴利 (Campari)" },
+      { amount: "1 片", name: "橙皮 (装饰)" }
+    ],
+    steps: [
+      "将所有材料倒入搅拌杯，加冰",
+      "搅拌约 30 秒至充分冷却",
+      "过滤倒入加冰的古典杯中",
+      "橙皮扭一下释放精油，放入杯中"
+    ],
+    story: "Negroni 的威士忌表亲，波本的甜美与金巴利的苦涩交织，秋冬季的完美选择。"
+  },
+  {
+    id: 23,
+    name: "Mint Julep",
+    nameCN: "薄荷朱莉普",
+    emoji: "🌿",
+    category: "classic",
+    tags: ["经典", "威士忌", "薄荷"],
+    strength: 3,
+    glass: "金属杯 (Julep Cup)",
+    ingredients: [
+      { amount: "60 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "8-10 片", name: "新鲜薄荷叶" },
+      { amount: "10 ml", name: "简单糖浆" },
+      { amount: "大量", name: "碎冰" }
+    ],
+    steps: [
+      "在杯中放入薄荷叶和糖浆，轻轻按压",
+      "加满碎冰至杯口，堆成小山状",
+      "缓慢倒入波本威士忌",
+      "加更多碎冰，让冰「雪山」高出杯口",
+      "薄荷枝装饰，插入两根短吸管"
+    ],
+    story: "Mint Julep 的历史比美国还要古老——「Julep」源自阿拉伯语「julāb」（玫瑰水），由波斯传入欧洲，本意指药用的糖浆。18 世纪末，弗吉尼亚的庄园主在清晨喝用白兰地或威士忌加薄荷调制的「Julep」来开启一天。到了 19 世纪，肯塔基州凭借丰富的波本威士忌产量和充足的薄荷供应成为 Mint Julep 的大本营。1875 年，肯塔基赛马会（Kentucky Derby）正式将 Mint Julep 列为官方饮品——每年五月的第一个星期六，丘吉尔唐斯赛马场会消耗超过 12 万杯。它们装在传统的银色或锡制 Julep 杯中，金属杯体外会结一层美丽的冰霜，碎冰山必须堆高超出杯口，用两根短吸管啜饮，这样你的鼻子可以同时闻到薄荷的清香。肯塔基人有一句话：「Mint Julep 不是一杯酒，它是一种精神状态。」"
+  },
+  {
+    id: 24,
+    name: "Long Island Iced Tea",
+    nameCN: "长岛冰茶",
+    emoji: "🧊",
+    category: "modern",
+    tags: ["现代", "烈酒", "派对"],
+    strength: 5,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "15 ml", name: "伏特加 (Vodka)" },
+      { amount: "15 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "15 ml", name: "龙舌兰酒 (Tequila)" },
+      { amount: "15 ml", name: "橙皮利口酒 (Triple Sec)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "15 ml", name: "简单糖浆" },
+      { amount: "少许", name: "可乐" }
+    ],
+    steps: [
+      "将所有烈酒和柠檬汁、糖浆倒入雪克壶",
+      "加冰摇和 8 秒",
+      "高球杯加满冰，倒入混合液",
+      "加少许可乐调色（浅茶色即可，不要太多）",
+      "柠檬片装饰"
+    ],
+    story: "看起来像冰茶，喝起来像……嗯，五种烈酒的组合。据说诞生于 1970 年代田纳西州长岛的一位叫 Bob 'Rosebud' Butt 的调酒师之手。当时酒吧举办 Triple Sec 鸡尾酒比赛，他用四种白烈酒加柠檬汁和可乐调出了一杯看起来像冰茶的烈酒，评委们惊呆了。一杯长岛冰茶的酒精量相当于 3-4 杯普通鸡尾酒，请负责任地享用。"
+  },
+  {
+    id: 25,
+    name: "Manhattan",
+    nameCN: "曼哈顿",
+    emoji: "🏙️",
+    category: "classic",
+    tags: ["经典", "威士忌", "优雅"],
+    strength: 4,
+    glass: "马天尼杯 (Martini Glass) 或古典杯",
+    ingredients: [
+      { amount: "45 ml", name: "黑麦威士忌 (Rye Whiskey)" },
+      { amount: "22 ml", name: "甜味美思 (Sweet Vermouth)" },
+      { amount: "2 滴", name: "安哥斯图拉苦精" },
+      { amount: "1 颗", name: "酒渍樱桃 (Maraschino Cherry)" }
+    ],
+    steps: [
+      "马天尼杯提前冰镇",
+      "搅拌杯中加冰，倒入黑麦威士忌、味美思和苦精",
+      "搅拌约 30 秒至充分冷却融合",
+      "过滤倒入冰镇杯中",
+      "酒渍樱桃装饰"
+    ],
+    story: "1874 年，纽约曼哈顿俱乐部为英国首相丘吉尔的母亲 Jennie Churchill 举办晚宴。宴会由温斯顿·丘吉尔的父亲伦道夫·丘吉尔勋爵主持，这场盛大的社交活动需要一杯与之匹配的鸡尾酒。一位不知名的调酒师创造了这杯以「曼哈顿」命名的杰作。黑麦的辛辣、味美思的甜美与苦精的深沉，三者构成了完美的黄金三角。一百五十年后的今天，曼哈顿仍然是任何一间严肃酒吧的试金石——一杯好的曼哈顿，就是一家好的酒吧。"
+  },
+  {
+    id: 26,
+    name: "Bloody Mary",
+    nameCN: "血腥玛丽",
+    emoji: "🍅",
+    category: "classic",
+    tags: ["经典", "伏特加", "早午餐"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "伏特加 (Vodka)" },
+      { amount: "90 ml", name: "番茄汁 (Tomato Juice)" },
+      { amount: "15 ml", name: "新鲜柠檬汁" },
+      { amount: "2 滴", name: "伍斯特酱 (Worcestershire Sauce)" },
+      { amount: "少许", name: "塔巴斯科辣酱 (Tabasco)" },
+      { amount: "少许", name: "黑胡椒 & 海盐" },
+      { amount: "1 根", name: "芹菜茎 (装饰)" }
+    ],
+    steps: [
+      "高球杯中加满冰块",
+      "将所有液体材料和调料倒入搅拌杯中，加冰轻柔搅拌混合（不要摇，会起泡）",
+      "倒入准备好的高球杯中",
+      "芹菜茎、柠檬角装饰，可加培根、橄榄、小黄瓜等作为 garnish"
+    ],
+    story: "1921 年的巴黎，Harry's New York Bar 的调酒师 Fernand Petiot 将等量的伏特加和番茄汁混合——这是 Bloody Mary 的雏形。1934 年禁酒令废除后，Petiot 来到纽约 St. Regis 酒店的 King Cole Bar，在这里他加入了盐、胡椒、柠檬汁、伍斯特酱和塔巴斯科辣酱，完成了这道杰作。酒店曾想改名为「Red Snapper」以避免冒犯，但「血腥玛丽」的名字不胫而走。关于这个名字的由来众说纷纭：有人说是致敬英格兰女王玛丽一世（因她血腥镇压新教徒），有人说是 Petiot 在芝加哥一家叫 Bucket of Blood 的酒吧认识的一位叫 Mary 的女服务生。无论真相如何，这杯酒已经成为全球宿醉疗法的代名词。"
+  },
+  {
+    id: 27,
+    name: "Sazerac",
+    nameCN: "萨泽拉克",
+    emoji: "⚜️",
+    category: "classic",
+    tags: ["经典", "威士忌", "新奥尔良"],
+    strength: 5,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "黑麦威士忌 (Rye Whiskey)" },
+      { amount: "8 ml", name: "苦艾酒 (Absinthe)" },
+      { amount: "1 块", name: "方糖" },
+      { amount: "3 滴", name: "佩肖苦精 (Peychaud's Bitters)" },
+      { amount: "1 片", name: "柠檬皮" }
+    ],
+    steps: [
+      "古典杯提前冰镇",
+      "在杯中倒入苦艾酒，旋转杯身让内壁均匀挂上苦艾酒，倒掉多余",
+      "另一杯中放入方糖，滴上佩肖苦精，用捣棒碾碎溶解",
+      "加入黑麦威士忌和冰块，搅拌约 30 秒",
+      "倒入苦艾酒挂壁的古典杯中",
+      "柠檬皮扭一下释放精油，丢弃（传统上不放杯中）"
+    ],
+    story: "萨泽拉克被誉为「美国第一款鸡尾酒」，它的历史可以追溯到 1838 年的新奥尔良。药剂师 Antoine Peychaud 在他的药房里用自己调制的苦精（Peychaud's Bitters，至今仍是经典），混合法国白兰地 Sazerac-de-Forge et Fils，在一种叫 coquetier 的蛋杯里招待朋友们——有人说「cocktail」这个词就是 coquetier 的英语化发音。后来根瘤蚜虫病摧毁了法国的葡萄园，白兰地供应中断，调酒师们改用黑麦威士忌代替，形成了今天我们熟知的配方。2008 年，路易斯安那州议会正式将萨泽拉克定为新奥尔良的官方鸡尾酒。这杯酒里流淌着美国鸡尾酒文化的全部基因：苦精、烈酒、糖、水与冰的魔法。"
+  },
+  {
+    id: 28,
+    name: "Sidecar",
+    nameCN: "边车",
+    emoji: "🏍️",
+    category: "classic",
+    tags: ["经典", "白兰地", "酸甜"],
+    strength: 4,
+    glass: "马天尼杯 (Martini Glass) 或鸡尾酒杯",
+    ingredients: [
+      { amount: "45 ml", name: "干邑白兰地 (Cognac)" },
+      { amount: "22 ml", name: "橙皮利口酒 (Cointreau)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "适量", name: "糖边 (装饰)" }
+    ],
+    steps: [
+      "马天尼杯杯口做一圈糖边",
+      "将所有材料倒入雪克壶，加冰",
+      "用力摇和 12 秒",
+      "过滤倒入准备好的杯中"
+    ],
+    story: "第一次世界大战期间的巴黎，一位美国上尉经常骑着摩托车边车（Sidecar）来到 Harry's New York Bar，他每次都会点这杯用干邑、橙皮酒和柠檬汁调制的鸡尾酒——这就是「边车」名字的由来。故事还有另一个版本：The Ritz Hotel 的调酒师 Frank Meier 声称这是他创造的，收录在他 1936 年的著作《The Artistry of Mixing Drinks》中。不管谁才是真正的发明者，Sidecar 作为「酸酒三元素」（烈酒、柑橘、甜味剂）的完美范例，奠定了无数现代鸡尾酒的骨架。用上好的干邑来调，是对这杯百年经典最大的尊重。"
+  },
+  {
+    id: 29,
+    name: "Aviation",
+    nameCN: "飞行家",
+    emoji: "✈️",
+    category: "classic",
+    tags: ["经典", "金酒", "花香"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "黑樱桃利口酒 (Maraschino Liqueur)" },
+      { amount: "15 ml", name: "紫罗兰利口酒 (Crème de Violette)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶加冰",
+      "用力摇和 12 秒",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "樱桃或柠檬皮卷装饰"
+    ],
+    story: "1916 年，纽约 Hotel Wallick 的德国裔调酒师 Hugo Ensslin 在他的《Recipes for Mixed Drinks》中首次记录了这杯酒。它的淡紫色如暮光中飞机舷窗外的天空，因此得名「飞行家」。然而好景不长——禁酒令时期紫罗兰利口酒在美国停产，导致原版配方失传了近一个世纪。2000 年代初，随着手工鸡尾酒复兴运动兴起，调酒师们根据古籍重新寻找紫罗兰利口酒，才让这杯美丽的天蓝色鸡尾酒重见天日。今天喝到的每一杯 Aviation，都是一段被拯救的液体历史。"
+  },
+  {
+    id: 30,
+    name: "Last Word",
+    nameCN: "遗言",
+    emoji: "💬",
+    category: "classic",
+    tags: ["经典", "金酒", "草本"],
+    strength: 4,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "22 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "绿查特酒 (Green Chartreuse)" },
+      { amount: "22 ml", name: "黑樱桃利口酒 (Maraschino Liqueur)" },
+      { amount: "22 ml", name: "新鲜青柠汁" }
+    ],
+    steps: [
+      "将所有材料按等比例倒入雪克壶",
+      "加满冰块，用力摇和 12-15 秒",
+      "双重过滤倒入冰镇的鸡尾酒杯中",
+      "无需装饰，让酒液说话"
+    ],
+    story: "禁酒令时代初期（约 1916 年），底特律运动俱乐部的滑稽剧演员 Frank Fogarty 把这杯酒的配方带到了世界舞台。它以四种成分的完美等比例而著称——22ml 金酒、22ml 绿查特酒、22ml 黑樱桃利口酒、22ml 青柠汁。四者都没有压倒彼此，却在口中形成一种奇妙的共鸣：金酒的杜松子、查特的草本、樱桃酒的坚果感和青柠的明亮，像四个嗓音完美的歌手在唱同一首歌。二战之后它一度被人遗忘，直到 2004 年西雅图调酒师 Murray Stenson 在一本旧书中挖出配方，重新把它摆上吧台。几个月内，Last Word 成了全球手工鸡尾酒吧的标配，证明了伟大的配方永远不会真的死去。如果说鸡尾酒世界有一句「遗言」，那一定是：经典终将归来。"
+  },
+  {
+    id: 31,
+    name: "Corpse Reviver #2",
+    nameCN: "僵尸复活 #2",
+    emoji: "🧟",
+    category: "classic",
+    tags: ["经典", "金酒", "解酒"],
+    strength: 4,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "22 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "橙皮利口酒 (Cointreau)" },
+      { amount: "22 ml", name: "莉兰开胃酒 (Lillet Blanc)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "1 滴", name: "苦艾酒 (Absinthe)" }
+    ],
+    steps: [
+      "苦艾酒涮杯（旋转后倒掉多余）",
+      "其他材料倒入雪克壶加冰，用力摇和",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "橙皮扭一下释放精油，装饰"
+    ],
+    story: "1930 年伦敦 Savoy 酒店的首席调酒师 Harry Craddock 在他的《The Savoy Cocktail Book》中写下了这个配方，并加了一条著名的注释：「Four of these taken in swift succession will unrevive the corpse again.」（连喝四杯，僵尸将再次死去）。这句话概括了「僵尸复活」系列（至少四款）的精髓：它们是经典的「晨后酒」（Morning After Cocktail），传说能在宿醉的早晨唤醒你。但 Craddock 也警告：它们很美味，所以你会不知不觉喝很多——然后再次陷入僵尸状态。苦艾酒的茴香气息像一缕幽魂，穿透柑橘和金酒的明亮，让整杯酒有一种近乎灵性的复杂感。"
+  },
+  {
+    id: 32,
+    name: "Vieux Carré",
+    nameCN: "老广场",
+    emoji: "🎭",
+    category: "classic",
+    tags: ["经典", "威士忌", "新奥尔良"],
+    strength: 4,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "22 ml", name: "黑麦威士忌 (Rye Whiskey)" },
+      { amount: "22 ml", name: "干邑白兰地 (Cognac)" },
+      { amount: "22 ml", name: "甜味美思 (Sweet Vermouth)" },
+      { amount: "8 ml", name: "本笃会利口酒 (Bénédictine)" },
+      { amount: "2 滴", name: "佩肖苦精" },
+      { amount: "2 滴", name: "安哥斯图拉苦精" }
+    ],
+    steps: [
+      "古典杯中加满冰块",
+      "将所有材料倒入搅拌杯，加冰搅拌 30 秒",
+      "过滤倒入准备好的古典杯中",
+      "柠檬皮扭一下释放精油，放入杯中"
+    ],
+    story: "1938 年，新奥尔良 Hotel Monteleone 的调酒师 Walter Bergeron 创作了这杯酒。「Vieux Carré」是法语「老广场」的意思，指的是新奥尔良著名的法国区（French Quarter）。这杯酒是文化熔炉的液体表达：法国的干邑、美国本土的黑麦威士忌、意大利的甜味美思、法国修道士发明的本笃会利口酒——每种成分都代表着新奥尔良这座城市的一段历史。Hotel Monteleone 至今仍在法国区矗立，它的旋转吧台 Carousel Bar 是新奥尔良最著名的地标之一。"
+  },
+  {
+    id: 33,
+    name: "Tom Collins",
+    nameCN: "汤姆柯林斯",
+    emoji: "🍋",
+    category: "classic",
+    tags: ["经典", "金酒", "气泡", "清爽"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "15 ml", name: "简单糖浆" },
+      { amount: "适量", name: "苏打水" },
+      { amount: "1 片", name: "柠檬片 & 樱桃 (装饰)" }
+    ],
+    steps: [
+      "高球杯中加满冰块",
+      "倒入金酒、柠檬汁和糖浆",
+      "加苏打水至满杯，轻轻搅拌",
+      "柠檬片和樱桃装饰"
+    ],
+    story: "1874 年纽约市流行一个恶作剧：你去告诉朋友「一个叫 Tom Collins 的人在酒吧到处说你坏话」，朋友怒冲冲跑到酒吧去找 Tom Collins——当然这个人不存在。但酒吧的调酒师已经准备好了：他会递上一杯金酒柠檬气泡酒，说「你找的 Tom Collins，在这里。」恶作剧风靡了整个纽约，而这杯临时发明的酒出乎意料地好喝，从此存续至今。这种结构的鸡尾酒后来形成了一个庞大的「Collins 家族」——用不同的基酒就有不同的名字（伏特加就是 Vodka Collins，白兰地就是 Brandy Collins）。它是气泡长饮的完美蓝本：清爽，优雅，百搭。"
+  },
+  {
+    id: 34,
+    name: "Bramble",
+    nameCN: "黑莓碎",
+    emoji: "🫐",
+    category: "modern",
+    tags: ["现代", "金酒", "果味"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "10 ml", name: "简单糖浆" },
+      { amount: "15 ml", name: "黑莓利口酒 (Crème de Mûre)" },
+      { amount: "几颗", name: "新鲜黑莓 (装饰)" }
+    ],
+    steps: [
+      "古典杯中加满碎冰",
+      "金酒、柠檬汁、糖浆倒入杯中，搅拌混合",
+      "黑莓利口酒缓缓淋在碎冰表面，让它自然渗透形成渐变",
+      "新鲜黑莓和柠檬片装饰"
+    ],
+    story: "1984 年，伦敦的传奇调酒师 Dick Bradsell 用一瓶朋友从法国带来的黑莓利口酒创造了这杯酒。Bradsell 是 1980-90 年代伦敦鸡尾酒文艺复兴的灵魂人物——他创造的 Espresso Martini 同样成为经典。Bramble 的妙处在于「分层」：你不搅拌黑莓利口酒，它从碎冰上慢慢滴落，形成深紫色的纹路，像黑莓丛中的荆棘。Bradsell 自己说：「我小时候经常去怀特岛摘黑莓，这杯酒就是对那个记忆的致敬。」2000 年代手工鸡尾酒运动兴起后，Bramble 被全球调酒师重新发现，如今已稳坐现代经典之列。"
+  },
+  {
+    id: 35,
+    name: "Paper Plane",
+    nameCN: "纸飞机",
+    emoji: "✈️",
+    category: "modern",
+    tags: ["现代", "波本", "苦甜"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "22 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "22 ml", name: "阿佩罗 (Aperol)" },
+      { amount: "22 ml", name: "阿玛罗-诺尼诺 (Amaro Nonino)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" }
+    ],
+    steps: [
+      "所有材料等比例倒入雪克壶",
+      "加冰用力摇和 12 秒",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "纸飞机形状的柠檬皮装饰（可选）"
+    ],
+    story: "2008 年，芝加哥 The Violet Hour 的调酒师 Sam Ross 创造了这杯酒——和 Last Word 一样采用等比例配方，但用波本代替了金酒，阿佩罗和阿玛罗代替了查特酒和樱桃酒。他听到了 M.I.A. 的歌《Paper Planes》时灵感迸发，于是有了这个名字。这杯酒的魔力在于阿玛罗·诺尼诺：一款意大利格拉巴酒基的草本利口酒，为苦涩的阿佩罗注入了蜂蜜般的柔和。它是新世纪最成功的「现代经典」之一——诞生不到二十年，已经出现在世界各地的酒吧菜单上。Sam Ross 也是 Penicillin 的创造者，一个人创造了两个现代经典，堪称传奇。"
+  },
+  {
+    id: 36,
+    name: "Naked and Famous",
+    nameCN: "赤裸与名望",
+    emoji: "🔥",
+    category: "modern",
+    tags: ["现代", "梅斯卡尔", "烟熏", "苦甜"],
+    strength: 4,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "22 ml", name: "梅斯卡尔 (Mezcal)" },
+      { amount: "22 ml", name: "阿佩罗 (Aperol)" },
+      { amount: "22 ml", name: "黄查特酒 (Yellow Chartreuse)" },
+      { amount: "22 ml", name: "新鲜青柠汁" }
+    ],
+    steps: [
+      "等比例全部倒入雪克壶",
+      "加冰用力摇和 12 秒",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "无需装饰"
+    ],
+    story: "2011 年，纽约 Death & Co. 的调酒师 Joaquín Simó 将 Paper Plane 和 Last Word 这两条等比例配方「血统」进行了一次大胆的跨文化杂交：墨西哥烟熏梅斯卡尔替代了金酒/波本，黄查特酒替代了绿查特/阿玛罗，阿佩罗继续担任苦甜角色。结果超出了所有人的预期——梅斯卡尔的烟熏感与黄查特酒的蜂蜜草本形成了惊人的化学反应，青柠汁如闪电般贯穿其中。酒吧常客喝完第一口常常瞪大眼睛：「这是什么？太好喝了！再来一杯！」"
+  },
+  {
+    id: 37,
+    name: "Ramos Gin Fizz",
+    nameCN: "拉莫斯金菲士",
+    emoji: "☁️",
+    category: "classic",
+    tags: ["经典", "金酒", "奶香", "费工"],
+    strength: 3,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "新鲜柠檬汁" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "22 ml", name: "简单糖浆" },
+      { amount: "30 ml", name: "鲜奶油 (Heavy Cream)" },
+      { amount: "1 个", name: "蛋清" },
+      { amount: "3 滴", name: "橙花水 (Orange Flower Water)" },
+      { amount: "适量", name: "苏打水" }
+    ],
+    steps: [
+      "所有材料（除苏打水）不加冰 Dry Shake 至少 60 秒",
+      "加冰再摇 30-60 秒（越长越绵密）",
+      "高球杯中倒入少许苏打水",
+      "过滤倒入酒液，静置约 1 分钟让泡沫升起",
+      "用吸管在泡沫中心戳一个小洞，缓缓倒入苏打水让泡沫「升」出杯口"
+    ],
+    story: "1888 年的新奥尔良，Henry C. Ramos 在他的 Imperial Cabinet Saloon 创造了这杯传奇。它不是一杯普通的鸡尾酒——它需要至少 2 分钟甚至 5 分钟的剧烈摇晃，才能把蛋清和奶油乳化成云朵般的泡沫。在 1915 年狂欢节期间，Ramos 的酒吧雇用了 35 个「摇酒男孩」（Shaker Boys），排成一排轮流摇这杯酒，也供不应求。有一位顾客形容杯口的泡沫：「像天空中最柔软的云。」1934 年禁酒令结束后，Ramos 的儿子接管了配方。如果你想锻炼手臂肌肉，连续做 10 杯 Ramos Gin Fizz 胜过任何健身房训练。"
+  },
+  {
+    id: 38,
+    name: "Singapore Sling",
+    nameCN: "新加坡司令",
+    emoji: "🇸🇬",
+    category: "tropical",
+    tags: ["热带", "金酒", "果味", "经典"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass) 或司令杯",
+    ingredients: [
+      { amount: "30 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "樱桃白兰地 (Cherry Brandy)" },
+      { amount: "8 ml", name: "橙皮利口酒 (Cointreau)" },
+      { amount: "8 ml", name: "本笃会利口酒 (Bénédictine)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "60 ml", name: "菠萝汁" },
+      { amount: "少许", name: "红石榴糖浆 (Grenadine)" },
+      { amount: "1 滴", name: "安哥斯图拉苦精" },
+      { amount: "适量", name: "苏打水" }
+    ],
+    steps: [
+      "将所有材料（除苏打水）倒入雪克壶加冰摇和",
+      "过滤倒入加冰的高球杯中",
+      "加少量苏打水",
+      "菠萝角、樱桃、薄荷枝装饰"
+    ],
+    story: "1915 年的新加坡，当时仍是大英帝国的殖民地。Raffles Hotel 的华裔调酒师严崇文（Ngiam Tong Boon）在酒店的 Long Bar 创造了这杯粉红色的鸡尾酒。当时的社会习俗不允许女士在公共场合饮酒，但严崇文注意到女士们偷偷喝金酒。于是他用大量菠萝汁、樱桃白兰地和红石榴糖浆把金酒「伪装」成果汁——Singapore Sling 看起来像一杯无害的粉色饮料。女士们可以优雅地拿着它社交，而不会被指责饮酒。一个多世纪后，新加坡司令已经成为这个城市国家的文化符号，每年有数十万游客专程前往 Raffles Hotel 的 Long Bar 喝一杯「正宗的新加坡司令」。"
+  },
+  {
+    id: 39,
+    name: "Gimlet",
+    nameCN: "钻头",
+    emoji: "💚",
+    category: "classic",
+    tags: ["经典", "金酒", "极简"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass) 或古典杯",
+    ingredients: [
+      { amount: "60 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "青柠甜酒 (Lime Cordial) 或新鲜青柠汁+糖" },
+      { amount: "1 片", name: "青柠片 (装饰)" }
+    ],
+    steps: [
+      "将所有材料倒入搅拌杯，加冰搅拌",
+      "过滤倒入冰镇的鸡尾酒杯中，或直接倒入加冰的古典杯",
+      "青柠片装饰"
+    ],
+    story: "皇家海军的军医 Sir Thomas Gimlette 在 19 世纪末推荐水手们每天喝青柠汁预防坏血病——但纯青柠汁太难喝了。他把青柠汁和金酒混在一起，水手们从此不再抱怨「吃药」了。另一种说法更直接：「Gimlet」是船上用来钻桶取酒的工具，和金酒桶有关。这杯极简主义的杰作用料之少令初学者难以置信，但真正的好 Gimlet 令人醍醐灌顶：原来好喝的鸡尾酒可以简单到只有两个核心成分。著名推理小说家雷蒙德·钱德勒笔下的硬汉侦探 Philip Marlowe 就是 Gimlet 的忠实拥趸：「一杯真正的 Gimlet 是金酒和 Rose's 青柠甜酒各半，别的什么都不加。」"
+  },
+  {
+    id: 40,
+    name: "White Russian",
+    nameCN: "白俄罗斯",
+    emoji: "🥛",
+    category: "modern",
+    tags: ["现代", "伏特加", "咖啡", "奶香"],
+    strength: 2,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "伏特加 (Vodka)" },
+      { amount: "22 ml", name: "咖啡利口酒 (Kahlúa)" },
+      { amount: "30 ml", name: "鲜奶油 (Heavy Cream)" }
+    ],
+    steps: [
+      "古典杯中加满冰块",
+      "倒入伏特加和咖啡利口酒，搅拌混合",
+      "沿吧勺背面缓缓倒入鲜奶油，让其漂浮在表面",
+      "不搅拌，让饮用者自己决定混合的程度"
+    ],
+    story: "「Black Russian」诞生于 1949 年的布鲁塞尔，调酒师 Gustave Tops 为美国驻卢森堡大使 Pearl Mesta 调了一杯伏特加加咖啡利口酒的组合——黑色、神秘、来自「俄罗斯」的伏特加，故称「Black Russian」。1960 年代，有人往里面加了奶油，于是「White Russian」诞生了。1998 年科恩兄弟的电影《谋杀绿脚趾》（The Big Lebowski）中，Jeff Bridges 饰演的督爷（The Dude）几乎每一场戏都在喝白俄罗斯。督爷的慵懒哲学与这杯奶香四溢的鸡尾酒完美契合——它不赶时间，不在乎别人的眼光，就像穿着一件浴袍逛超市一样自在。从此，White Russian 成为影史上最著名的鸡尾酒之一，而督爷成为了一个文化符号。"
+  },
+  {
+    id: 41,
+    name: "Jungle Bird",
+    nameCN: "丛林鸟",
+    emoji: "🦜",
+    category: "tropical",
+    tags: ["热带", "朗姆", "苦甜", "复古"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass) 或飓风杯",
+    ingredients: [
+      { amount: "45 ml", name: "黑朗姆酒 (Dark Rum)" },
+      { amount: "45 ml", name: "菠萝汁" },
+      { amount: "15 ml", name: "金巴利 (Campari)" },
+      { amount: "15 ml", name: "青柠汁" },
+      { amount: "15 ml", name: "简单糖浆" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶加冰",
+      "用力摇和 10 秒",
+      "连冰倒入古典杯中",
+      "菠萝角、菠萝叶装饰"
+    ],
+    story: "1978 年，吉隆坡希尔顿酒店为庆祝新开的鸟舍（Aviary Bar）推出了这杯酒，作为迎宾饮品。它在马来西亚火了几年后便从全球视野中消失了——直到 2010 年代，纽约的 tiki 复兴运动中的调酒师们在一本旧手册里找到了配方，被其中「菠萝汁+金巴利+黑朗姆」的怪异组合吸引。试制之后，所有人都震惊了：这个味道放到 21 世纪仍然超前——朗姆的焦糖、金巴利的苦、菠萝的酸甜、青柠的明亮，像热带丛林里一只色彩斑斓的鸟突然飞过。Jungle Bird 的复活证明了：好的配方不会过时，它们只是暂时冬眠。"
+  },
+  {
+    id: 42,
+    name: "Zombie",
+    nameCN: "僵尸",
+    emoji: "💀",
+    category: "tropical",
+    tags: ["热带", "朗姆", "烈酒", "Tiki"],
+    strength: 5,
+    glass: "飓风杯 (Hurricane Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "陈年朗姆酒 (Aged Rum)" },
+      { amount: "45 ml", name: "金色朗姆酒 (Gold Rum)" },
+      { amount: "30 ml", name: "151 度高度朗姆酒 (Overproof Rum)" },
+      { amount: "22 ml", name: "新鲜青柠汁" },
+      { amount: "15 ml", name: "葡萄柚汁" },
+      { amount: "15 ml", name: "肉桂糖浆" },
+      { amount: "8 ml", name: "石榴糖浆 (Grenadine)" },
+      { amount: "2 滴", name: "安哥斯图拉苦精" },
+      { amount: "少许", name: "茴香酒/苦艾酒 (Pernod/Absinthe)" }
+    ],
+    steps: [
+      "所有材料倒入搅拌机，加碎冰",
+      "高速搅拌至顺滑",
+      "倒入飓风杯中",
+      "薄荷枝和水果片装饰",
+      "⚠️ 限两杯"
+    ],
+    story: "1934 年好莱坞 Don the Beachcomber 餐厅的老板 Donn Beach（原名 Ernest Gantt）为一个宿醉的商人创造了这杯「还魂酒」。商人喝了之后去参加了一个重要的商务会议，回来时状态极好——他说这杯酒把他从「僵尸」变回了人。Donn Beach 对配方严格保密，把所有香料糖浆都标为「Don's Mix #1」、「Don's Mix #2」等编号，以防止竞争对手抄袭。他甚至在吧台上安装了镜子，不是为了装饰，而是为了观察有没有人在抄他的配方。二战期间许多 Tiki 酒吧倒闭，Zombie 几乎消失，直到 1950 年代 Trader Vic 和 Don the Beachcomber 的竞争把 Tiki 文化推向第二次高潮。这杯酒极其强烈——三种朗姆酒叠加，加上 151 度高度朗姆，很多酒吧规定每位客人限两杯。喝完一杯僵尸，你会理解这个名字的深意。"
+  },
+  {
+    id: 43,
+    name: "Tequila Sunrise",
+    nameCN: "龙舌兰日出",
+    emoji: "🌅",
+    category: "modern",
+    tags: ["现代", "龙舌兰", "果味", "分层"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "龙舌兰酒 (Tequila)" },
+      { amount: "90 ml", name: "新鲜橙汁" },
+      { amount: "15 ml", name: "石榴糖浆 (Grenadine)" },
+      { amount: "1 片", name: "橙片 & 樱桃 (装饰)" }
+    ],
+    steps: [
+      "高球杯中加满冰块",
+      "倒入龙舌兰和橙汁，轻轻搅拌",
+      "沿杯壁缓缓倒入石榴糖浆，让它自然沉底形成「日出」渐变",
+      "不要搅拌！渐变色是这杯酒的灵魂",
+      "橙片和樱桃装饰"
+    ],
+    story: "原版 Tequila Sunrise 诞生于 1930 年代亚利桑那州的 Arizona Biltmore Hotel，但今天我们熟知的版本是 1970 年代旧金山 Trident 酒吧的两个年轻调酒师 Bobby Lozoff 和 Billy Rice 重新发明的。1972 年，滚石乐队（The Rolling Stones）在 Trident 开派对时爱上了这杯酒，Mick Jagger 每次必点。滚石带着这杯酒巡演全美，Tequila Sunrise 一夜爆红。老鹰乐队（Eagles）甚至在 1973 年写了一首同名歌曲《Tequila Sunrise》。这杯酒的视觉魔法在于：石榴糖浆的密度比橙汁大，所以它缓缓沉底——橙色的橙汁上是透明的金色，底部是红色渐变，真的像沙漠中的日出。"
+  },
+  {
+    id: 44,
+    name: "Gold Rush",
+    nameCN: "淘金热",
+    emoji: "✨",
+    category: "modern",
+    tags: ["现代", "波本", "蜂蜜", "极简"],
+    strength: 3,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "22 ml", name: "蜂蜜糖浆 (Honey Syrup, 3:1)" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶加冰",
+      "用力摇和 12 秒",
+      "过滤倒入大冰块的古典杯中",
+      "无需装饰——让金色酒液发光"
+    ],
+    story: "纽约传奇酒吧 Milk & Honey 的创始人 Sasha Petraske 在 2002 年创造了这杯酒。它是「Bee's Knees」（金酒+柠檬+蜂蜜）的威士忌变体，但用波本的焦糖甜美替换了金酒的植物风味。这杯酒只有三种成分，却展现了 Petraske 的调酒哲学——只用最好的材料，不要过度复杂化。蜂蜜糖浆给波本的暖意披上了一层金色的丝绸，柠檬汁如一把利剑切开甜腻。2010 年代早期，Gold Rush 像野火一样蔓延到全美的鸡尾酒吧，因为它太简单又太好喝了。"
+  },
+  {
+    id: 45,
+    name: "Cuba Libre",
+    nameCN: "自由古巴",
+    emoji: "🇨🇺",
+    category: "refreshing",
+    tags: ["清爽", "朗姆", "可乐", "经典"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "120 ml", name: "可乐 (Coca-Cola)" },
+      { amount: "1 角", name: "青柠角 (装饰)" }
+    ],
+    steps: [
+      "高球杯中加满冰块",
+      "挤入青柠汁，放入挤过的青柠角",
+      "倒入朗姆酒，加可乐至满杯",
+      "轻轻搅拌一次"
+    ],
+    story: "1900 年的哈瓦那，美西战争刚结束，古巴从西班牙统治下独立。一位美军上尉走进一家哈瓦那酒吧，点了朗姆酒加可乐（Coca-Cola 正是在 1900 年首度进入古巴市场），挤入青柠汁，举杯高呼：「¡Por Cuba Libre!」（为自由古巴干杯！）。周围的人也纷纷效仿，这杯酒于是得名「自由古巴」。它看起来不过是朗姆酒兑可乐，但不要小看它：没有了青柠汁，它就只是一个 Rum & Coke——有青柠才算 Cuba Libre。朗姆酒的甘蔗甜与可乐的焦糖甜在青柠的酸度中握手言和，古巴的阳光在杯中荡漾。如今它是世界上最畅销的鸡尾酒之一。"
+  },
+  {
+    id: 46,
+    name: "Pimm's Cup",
+    nameCN: "皮姆杯",
+    emoji: "🥒",
+    category: "refreshing",
+    tags: ["清爽", "英式", "水果", "夏日"],
+    strength: 1,
+    glass: "高球杯 (Highball Glass) 或大酒杯",
+    ingredients: [
+      { amount: "60 ml", name: "皮姆一号利口酒 (Pimm's No.1)" },
+      { amount: "120 ml", name: "姜汁汽水或柠檬汽水" },
+      { amount: "若干", name: "草莓片、橙片、黄瓜片" },
+      { amount: "若干", name: "新鲜薄荷枝" }
+    ],
+    steps: [
+      "大杯子加满冰块",
+      "放入草莓片、橙片、黄瓜片",
+      "倒入皮姆一号，加姜汁汽水或柠檬汽水至满杯",
+      "薄荷枝拍醒后插入，轻轻搅拌",
+      "这杯酒的装饰本身就是一道沙拉——越多越好"
+    ],
+    story: "1823 年伦敦，James Pimm 在金融城开了一家生蚝吧。当时的客人吃完生蚝后需要一杯「消化酒」，于是他发明了 Pimm's No.1——一种以金酒为基底的草本利口酒。它太受欢迎了，Pimm 开始大规模生产并推出了 No.2（威士忌基）、No.3（白兰地基）直到 No.6（伏特加基）。但只有 No.1 活到了今天。Pimm's Cup 是温布尔登网球赛的官方饮品，每年比赛期间会卖出超过 20 万杯。在英伦夏日的花园派对上，没有什么比一杯装满水果的 Pimm's Cup 更能代表「夏天」。"
+  },
+  {
+    id: 47,
+    name: "Bellini",
+    nameCN: "贝里尼",
+    emoji: "🍑",
+    category: "classic",
+    tags: ["经典", "起泡酒", "桃子", "优雅"],
+    strength: 1,
+    glass: "香槟杯 (Champagne Flute)",
+    ingredients: [
+      { amount: "60 ml", name: "普洛赛克 (Prosecco)" },
+      { amount: "30 ml", name: "白桃果泥 (White Peach Purée)" },
+      { amount: "少许", name: "覆盆子汁 (调色用, 可选)" }
+    ],
+    steps: [
+      "香槟杯提前冰镇",
+      "白桃果泥（新鲜白桃去皮去核打成细滑泥状）倒入杯中",
+      "缓缓倒入普洛赛克，轻轻搅拌一次",
+      "不要过分搅拌，保留气泡"
+    ],
+    story: "1948 年的威尼斯，Harry's Bar 的创始人 Giuseppe Cipriani 被文艺复兴画家乔瓦尼·贝里尼（Giovanni Bellini）画作中的粉橙色调迷住了。他创造了一种用新鲜白桃泥和普洛赛克混合的鸡尾酒，那种颜色——正是贝里尼画中圣徒袍子的淡粉色。Cipriani 后来也为 Carpaccio（生牛肉薄片）命名，同样是对威尼斯画派的致敬。Harry's Bar 至今仍在威尼斯运营，每年夏天全球的游客挤在吧台前，只为喝一杯「正宗的 Bellini」。它也是现代早午餐文化中不可或缺的一环。"
+  },
+  {
+    id: 48,
+    name: "Bee's Knees",
+    nameCN: "蜂之膝",
+    emoji: "🐝",
+    category: "classic",
+    tags: ["经典", "金酒", "蜂蜜", "禁酒令"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "22 ml", name: "蜂蜜糖浆 (Honey Syrup, 蜂蜜:水=3:1)" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶",
+      "加冰用力摇和 12-15 秒",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "柠檬皮扭一下装饰"
+    ],
+    story: "禁酒令时期的美国（1920-1933），非法酿造的「浴缸金酒」质量极差，口感恶劣——据说喝起来像工业酒精混松节油。天才的主妇和地下酒吧的调酒师发现，蜂蜜和柠檬汁可以完美掩盖劣质金酒的异味。于是这杯「蜂之膝」诞生了。「Bee's Knees」在 1920 年代的俚语里相当于今天的「太棒了」（The Best），用来形容任何绝妙的事物。禁酒令结束后，这杯酒的「遮丑」功能不再需要，但它自身的味道实在太出色，于是以经典的身份留了下来。用一瓶像样的伦敦干金酒重新调制它，你会发现它在蜂蜜与柠檬之间建立起了一种纯粹的和谐。"
+  },
+  {
+    id: 49,
+    name: "Hanky Panky",
+    nameCN: "花招",
+    emoji: "🤫",
+    category: "classic",
+    tags: ["经典", "金酒", "草本", "英式"],
+    strength: 4,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "45 ml", name: "甜味美思 (Sweet Vermouth)" },
+      { amount: "8 ml", name: "菲奈特·布兰卡 (Fernet-Branca)" },
+      { amount: "1 片", name: "橙皮 (装饰)" }
+    ],
+    steps: [
+      "马天尼杯提前冰镇",
+      "搅拌杯中加冰，倒入三种酒",
+      "搅拌约 30 秒至冷却",
+      "过滤倒入冰镇杯中",
+      "橙皮扭一下释放精油，放入杯中"
+    ],
+    story: "1903 年的伦敦，Savoy 酒店美式酒吧的第一位女性首席调酒师 Ada 'Coley' Coleman 为当时著名的演员 Sir Charles Hawtrey 调制了这杯酒。Hawtrey 喝了一口之后说：「By Jove! That is the real hanky-panky!」（天啊，这才是真正的花招！）——「Hanky Panky」在维多利亚时代是「小把戏」或「小魔术」的意思。Ada Coleman 是鸡尾酒历史上的女性先驱，她性格温暖、手艺精湛，Savoy 的客人常说「Coley 调的酒比任何男人都好。」Hanky Panky 的秘密武器是 Fernet-Branca——一种苦到令人发指的意大利草本利口酒，但在这里只加一点点，它就像魔术师的最后一张牌，让整杯酒的深度翻倍。"
+  },
+  {
+    id: 50,
+    name: "Brandy Alexander",
+    nameCN: "白兰地亚历山大",
+    emoji: "🍫",
+    category: "classic",
+    tags: ["经典", "白兰地", "奶油", "甜品"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass) 或马天尼杯",
+    ingredients: [
+      { amount: "30 ml", name: "干邑白兰地 (Cognac)" },
+      { amount: "30 ml", name: "黑可可利口酒 (Crème de Cacao)" },
+      { amount: "30 ml", name: "鲜奶油 (Heavy Cream)" },
+      { amount: "少许", name: "现磨肉豆蔻粉 (Nutmeg)" }
+    ],
+    steps: [
+      "所有液体材料倒入雪克壶",
+      "加冰用力摇和 15 秒（奶油需要更多摇晃才能充分混合）",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "表面撒上现磨肉豆蔻粉"
+    ],
+    story: "它的前身「Alexander」诞生于 20 世纪初，以金酒为基酒。后来有人把金酒换成了干邑白兰地——「Brandy Alexander」宣告了一个全新甜品鸡尾酒品类的诞生。在 1970 年代以前，它几乎是每一间高级餐厅的标配餐后酒，也是圣诞节和感恩节的传统饮品。Mary Poppins 的作者 P. L. Travers 在她的日记里提到过这杯酒。如果你不喜欢奶油味的烈酒鸡尾酒，Brandy Alexander 会改变你的想法——干邑的果干风味、可可的深沉、奶油的丝滑，最后是肉豆蔻香料的点睛，像一道可饮用的液体提拉米苏。"
+  },
+  {
+    id: 51,
+    name: "Sea Breeze",
+    nameCN: "海风",
+    emoji: "🌊",
+    category: "refreshing",
+    tags: ["清爽", "伏特加", "果味", "低卡"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "伏特加 (Vodka)" },
+      { amount: "90 ml", name: "蔓越莓汁 (Cranberry Juice)" },
+      { amount: "45 ml", name: "西柚汁 (Grapefruit Juice)" },
+      { amount: "1 角", name: "青柠角 (装饰)" }
+    ],
+    steps: [
+      "高球杯中加满冰块",
+      "倒入伏特加，然后加蔓越莓汁和西柚汁",
+      "轻轻搅拌混合",
+      "青柠角装饰"
+    ],
+    story: "1980 年代的健身热潮催生了一批「低卡」鸡尾酒，Sea Breeze 是其中最成功的——西柚汁和蔓越莓汁都是当时的「健康果汁」代表。但它的根源可以追溯到 1920 年代的「Sea Breeze Cooler」，当时的配方用金酒和石榴糖浆。1970 年代伏特加取代金酒成为美国人最爱的烈酒后，Sea Breeze 也跟着「伏特加化」了。它像是 Cape Codder（伏特加蔓越莓）的升级版，西柚的微苦为整体增加了复杂度。现在它是早午餐和海滩酒吧的常客——一口下去，真的能感觉到海风吹过。"
+  },
+  {
+    id: 52,
+    name: "Paloma Negra",
+    nameCN: "黑棕榈",
+    emoji: "🖤",
+    category: "refreshing",
+    tags: ["清爽", "龙舌兰", "烟熏", "墨西哥"],
+    strength: 2,
+    glass: "高球杯 (Highball Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "陈年龙舌兰 (Reposado Tequila)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "90 ml", name: "西柚苏打水 (Grapefruit Soda)" },
+      { amount: "少许", name: "海盐" },
+      { amount: "少许", name: "烟熏辣椒盐 (杯口)" }
+    ],
+    steps: [
+      "杯口抹上青柠汁，蘸烟熏辣椒盐边",
+      "加满冰，倒入龙舌兰和青柠汁",
+      "加西柚苏打水至满杯",
+      "轻轻搅拌"
+    ],
+    story: "在墨西哥，Paloma 比 Margarita 更受当地人欢迎。它是墨西哥人日常生活的一部分——街边小摊、家庭聚会、海边餐厅，到处都能看到人们手里拿着冰镇的 Paloma。本配方是一个「奢华版」：用 Reposado（陈酿）龙舌兰代替 Blanco 带来更深的焦糖风味，加上烟熏辣椒盐边增添墨西哥料理的灵魂。当你需要一杯能搭配 Tacos 的冰爽鸡尾酒时，没有什么比 Paloma 更合适了。"
+  },
+  {
+    id: 53,
+    name: "Southside",
+    nameCN: "南城",
+    emoji: "🌿",
+    category: "classic",
+    tags: ["经典", "金酒", "薄荷", "禁酒令"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass) 或古典杯",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "22 ml", name: "新鲜青柠汁" },
+      { amount: "15 ml", name: "简单糖浆" },
+      { amount: "6-8 片", name: "新鲜薄荷叶" },
+      { amount: "1 枝", name: "薄荷枝 (装饰)" }
+    ],
+    steps: [
+      "薄荷叶放入雪克壶底部，加入糖浆",
+      "用捣棒轻轻按压薄荷叶",
+      "加入金酒、青柠汁和冰块",
+      "用力摇和 12 秒",
+      "双重过滤倒入冰镇的鸡尾酒杯或加冰的古典杯中",
+      "薄荷枝拍醒后装饰"
+    ],
+    story: "禁酒令时期（1920-1933）的芝加哥，Southside 是 Al Capone 黑帮控制的非法地下酒吧圈中的人气王。芝加哥南城（South Side）的黑帮分子特别偏爱这杯薄荷金酒——有些人说这就是他们的「团伙特调」。实际上它本质上是 Mojito 的金酒版本，但更锐利、更「硬汉」。金酒的植物气息与薄荷的清凉在低温下形成了一种冰凉而强悍的性格。21 世纪手工鸡尾酒复兴运动重新挖掘出了这个配方，现在它被公认为经典的「Smash」（用捣棒压碎新鲜香草的鸡尾酒）代表。"
+  },
+  {
+    id: 54,
+    name: "Amaretto Sour",
+    nameCN: "杏仁酸",
+    emoji: "🥜",
+    category: "modern",
+    tags: ["现代", "杏仁", "酸甜", "复古"],
+    strength: 2,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "杏仁利口酒 (Amaretto)" },
+      { amount: "22 ml", name: "新鲜柠檬汁" },
+      { amount: "8 ml", name: "简单糖浆" },
+      { amount: "15 ml", name: "蛋清 (可选, 或用鹰嘴豆水替代)" },
+      { amount: "2 颗", name: "酒渍樱桃 & 柠檬片 (装饰)" }
+    ],
+    steps: [
+      "如使用蛋清：不加冰先 Dry Shake 15 秒",
+      "加冰再摇 12 秒",
+      "过滤倒入加大冰块的古典杯中",
+      "樱桃和柠檬片装饰",
+      "表面可滴几滴苦精，用牙签划出花纹"
+    ],
+    story: "1970 年代是 Amaretto Sour 的「黑暗时期」——酒吧们用最便宜的杏仁糖浆加酸味预调液（Sour Mix）调制，导致它成了「廉价甜水」的代名词。2010 年代，手工调酒师 Jeffrey Morgenthaler 发起了「拯救 Amaretto Sour」运动：他用上好杏仁利口酒、新鲜柠檬汁、蛋清和过桶强度波本威士忌重新发明了配方。蛋清带来的丝滑泡沫、柠檬的鲜活酸度、波本的结构感，彻底改变了这杯酒的命运。Morgenthaler 的版本是调酒史上最伟大的「品牌重塑」案例之一：不是创造新东西，而是让大家看到被忽略的东西有多美。"
+  },
+  {
+    id: 55,
+    name: "Vodka Martini",
+    nameCN: "伏特加马天尼",
+    emoji: "🍸",
+    category: "classic",
+    tags: ["经典", "伏特加", "优雅", "银幕"],
+    strength: 5,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "75 ml", name: "伏特加 (Vodka)" },
+      { amount: "10 ml", name: "干味美思 (Dry Vermouth)" },
+      { amount: "1 颗", name: "橄榄 或 柠檬皮卷 (装饰)" }
+    ],
+    steps: [
+      "马天尼杯提前冰镇",
+      "搅拌杯中加满冰块，倒入伏特加和干味美思",
+      "搅拌约 30 秒至充分冷却",
+      "过滤倒入冰镇杯中",
+      "橄榄或柠檬皮卷装饰"
+    ],
+    story: "金酒马天尼（Martini）是原作，伏特加马天尼是「好莱坞改编版」——但改编得如此成功，以至于大多数人现在点「马天尼」时默认就是伏特加的版本。1950 年代起，随着 Smirnoff 在北美市场大举推广伏特加，伏特加马天尼成为好莱坞明星和华尔街银行家的标配。当然，007 功不可没——伊恩·弗莱明的小说和后来的电影中，詹姆斯·邦德那句「Shaken, not stirred」让伏特加马天尼成为世界上最有名的鸡尾酒。有趣的是，真正的马天尼传统上应该搅拌（Stir）而非摇和（Shake），因为伏特加/金酒+味美思的清澈质感在搅拌时更佳，摇和会产生气泡和冰碎片，破坏丝滑的口感。但谁会和詹姆斯·邦德争论呢？"
+  },
+  {
+    id: 56,
+    name: "Suffering Bastard",
+    nameCN: "受苦的混蛋",
+    emoji: "🤕",
+    category: "tropical",
+    tags: ["热带", "金酒", "姜味", "解酒"],
+    strength: 3,
+    glass: "大号高球杯或啤酒杯",
+    ingredients: [
+      { amount: "30 ml", name: "金酒 (Gin)" },
+      { amount: "30 ml", name: "白兰地 (Brandy)" },
+      { amount: "15 ml", name: "新鲜青柠汁" },
+      { amount: "8 ml", name: "安哥斯图拉苦精" },
+      { amount: "120 ml", name: "姜汁啤酒 (Ginger Beer)" },
+      { amount: "1 枝", name: "薄荷枝 & 橙片 (装饰)" }
+    ],
+    steps: [
+      "大杯子加满冰块",
+      "倒入金酒、白兰地、青柠汁和苦精",
+      "加姜汁啤酒至满杯",
+      "轻轻搅拌，薄荷枝和橙片装饰"
+    ],
+    story: "1942 年二战期间的埃及开罗，纳粹隆美尔将军的非洲军团正步步逼近。开罗 Shepheard's Hotel 的酒吧经理 Joe Scialom 为躲在酒店的英国士兵们调了这杯解酒剂——士兵们前一晚喝得大醉，醒来后痛不欲生（Suffering Bastard 就是他们的自嘲）。Scialom 的配方用意鲜明：金酒和白兰地「以毒攻毒」，姜汁啤酒舒缓胃部，青柠提供维生素 C，苦精帮助消化。这杯酒的效果如此显著，以至于英国第八军团的士兵们把它奉为开战前的护身符。百慕大的调酒师后来也发展了他们自己的朗姆基版本，让这杯酒在 Tiki 文化中继续流传。"
+  },
+  {
+    id: 57,
+    name: "Blue Hawaii",
+    nameCN: "蓝色夏威夷",
+    emoji: "🔵",
+    category: "tropical",
+    tags: ["热带", "伏特加", "朗姆", "蓝色"],
+    strength: 2,
+    glass: "飓风杯 (Hurricane Glass)",
+    ingredients: [
+      { amount: "30 ml", name: "伏特加 (Vodka)" },
+      { amount: "30 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "22 ml", name: "蓝色橙皮利口酒 (Blue Curaçao)" },
+      { amount: "90 ml", name: "菠萝汁" },
+      { amount: "30 ml", name: "酸甜预调液 (Sweet & Sour Mix)" }
+    ],
+    steps: [
+      "所有材料倒入搅拌机，加碎冰",
+      "高速搅拌至顺滑",
+      "倒入飓风杯中",
+      "菠萝角、樱桃、小伞装饰"
+    ],
+    story: "1957 年，夏威夷 Hilton Hawaiian Village 的调酒师 Harry Yee 为当地酒商 Bols 公司创造了这杯酒——Bols 刚推出了蓝色橙皮利口酒（Blue Curaçao），需要一款饮品类「广告」。Yee 用了夏威夷代表性的菠萝汁，加上伏特加和朗姆，那抹鲜艳的蓝色是蓝色橙皮利口酒的功劳。1961 年猫王（Elvis Presley）的同名电影《Blue Hawaii》上映后，蓝色夏威夷和猫王的歌声一起席卷全球。今天它是 Tiki 酒吧菜单上的常青树——虽然有些调酒师嫌弃它「太游客」，但没有人能否认：一杯蓝色的鸡尾酒就是让人开心。"
+  },
+  {
+    id: 58,
+    name: "Rusty Nail",
+    nameCN: "生锈的钉子",
+    emoji: "🔩",
+    category: "classic",
+    tags: ["经典", "威士忌", "苏格兰", "极简"],
+    strength: 4,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "苏格兰调和威士忌 (Blended Scotch)" },
+      { amount: "22 ml", name: "杜林标蜂蜜利口酒 (Drambuie)" },
+      { amount: "1 片", name: "柠檬皮 (装饰)" }
+    ],
+    steps: [
+      "古典杯中放入大块冰块",
+      "倒入苏格兰威士忌和杜林标",
+      "轻轻搅拌混合",
+      "柠檬皮扭一下释放精油，放入杯中"
+    ],
+    story: "「Rusty Nail」是调酒史上最简单的配方之一——两种材料，搅拌即可。杜林标（Drambuie）是一种苏格兰蜂蜜利口酒，它的历史传说可追溯到 1746 年邦尼王子查理（Bonnie Prince Charlie）逃亡时将家族秘方送给收留他的 MacKinnon 家族作为报答。1960 年代威士忌热潮中，这杯酒在英美的兰草酒吧和商务俱乐部大受欢迎，纽约 21 Club 的调酒师说它是「最优雅的两成分鸡尾酒」。如果你想要一杯彰显苏格兰威士忌复杂度又不失甜美的夜酒，Rusty Nail 是不二之选。"
+  },
+  {
+    id: 59,
+    name: "Kir Royale",
+    nameCN: "皇家基尔",
+    emoji: "👑",
+    category: "classic",
+    tags: ["经典", "香槟", "法式", "优雅"],
+    strength: 1,
+    glass: "香槟杯 (Champagne Flute)",
+    ingredients: [
+      { amount: "15 ml", name: "黑加仑利口酒 (Crème de Cassis)" },
+      { amount: "120 ml", name: "冰镇香槟或干型起泡酒" },
+      { amount: "1 颗", name: "新鲜覆盆子 (装饰)" }
+    ],
+    steps: [
+      "香槟杯提前冰镇",
+      "黑加仑利口酒先倒入杯底",
+      "缓缓倒入香槟至满杯",
+      "新鲜覆盆子轻轻放入杯中装饰"
+    ],
+    story: "1940 年代法国勃艮第第戎市的市长 Canon Félix Kir 是个有趣的人——二战德军占领法国期间，他为推广当地特产黑加仑利口酒（Crème de Cassis），每次招待官方客人时都会在勃艮第白葡萄酒（Aligoté）中加入一勺黑加仑酒，以此代替被德军全部掠走的红酒。「Kir」就这样诞生了。战后有人把白葡萄酒升级成了香槟——「Kir Royale」（皇家基尔）华丽登场。黑加仑的深紫红色在金色的香槟气泡中扩散，像一件高级定制礼服的裙摆。法国人懂得如何把最简单的事情做得最优雅。"
+  },
+  {
+    id: 60,
+    name: "Mezcal Negroni",
+    nameCN: "梅斯卡尔内格罗尼",
+    emoji: "🔥",
+    category: "modern",
+    tags: ["现代", "梅斯卡尔", "烟熏", "苦甜"],
+    strength: 4,
+    glass: "古典杯 (Rock Glass)",
+    ingredients: [
+      { amount: "30 ml", name: "梅斯卡尔 (Mezcal)" },
+      { amount: "30 ml", name: "甜味美思 (Sweet Vermouth)" },
+      { amount: "30 ml", name: "金巴利 (Campari)" },
+      { amount: "1 片", name: "橙皮 (装饰, 推荐用火烧焦边缘)" }
+    ],
+    steps: [
+      "古典杯中放入大块冰块",
+      "依次倒入三种材料",
+      "搅拌约 20 秒",
+      "橙皮用打火机或火柴快速烧焦边缘，释放烟熏精油，放入杯中"
+    ],
+    story: "经典 Negroni 在 2010 年代引发了一场「变体运动」——调酒师们发现 Negroni 的等比例三元素结构（烈酒+味美思+苦酒）像一个公式，替换基酒就能创造全新的体验。用梅斯卡尔（Mezcal）替代金酒是最成功的一次「公式套用」：梅斯卡尔由龙舌兰芯在地下火坑中慢烤数日，自带深邃的烟熏感，它与金巴利的苦橙味和美思的草药甜形成了三维的全新味觉空间。如果你觉得经典 Negroni 还「不够野」，试试这个版本——它像在篝火旁喝的 Negroni。"
+  },
+  {
+    id: 61,
+    name: "Green Ghost",
+    nameCN: "绿色幽灵",
+    emoji: "👻",
+    category: "classic",
+    tags: ["经典", "金酒", "查特", "草本"],
+    strength: 4,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "金酒 (Gin)" },
+      { amount: "15 ml", name: "绿查特酒 (Green Chartreuse)" },
+      { amount: "15 ml", name: "新鲜青柠汁" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶加冰",
+      "用力摇和 12 秒",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "青柠皮卷装饰"
+    ],
+    story: "1937 年纽约的《名人鸡尾酒手册》中收录了这杯只有三种成分的奇异饮品。绿查特酒（Green Chartreuse）是这个世界上最具神秘色彩的酒之一——它的配方至今仍由法国 Voiron 的加尔都西会修道士（Carthusian Monks）秘密守护，仅三位修道士知道完整的 130 种草本植物配比。查特的浓烈草本为金酒提供了最好的舞台，青柠汁如一道闪电劈开草本的厚重。绿幽幽的色调让它得名「绿色幽灵」，而那深邃的草本香气确实有几分幽灵般的幽远。"
+  },
+  {
+    id: 62,
+    name: "Painkiller",
+    nameCN: "止痛药",
+    emoji: "💊",
+    category: "tropical",
+    tags: ["热带", "朗姆", "椰奶", "加勒比"],
+    strength: 2,
+    glass: "飓风杯 (Hurricane Glass) 或大号高球杯",
+    ingredients: [
+      { amount: "60 ml", name: "深色朗姆酒 (Dark Rum / Pusser's Rum)" },
+      { amount: "120 ml", name: "菠萝汁" },
+      { amount: "30 ml", name: "橙汁" },
+      { amount: "30 ml", name: "椰奶 (Cream of Coconut)" },
+      { amount: "少许", name: "现磨肉豆蔻粉" }
+    ],
+    steps: [
+      "所有液体材料加碎冰倒入搅拌机",
+      "高速搅拌至顺滑冰沙状",
+      "倒入飓风杯中",
+      "表面大量撒上现磨肉豆蔻粉",
+      "菠萝角和肉桂棒装饰"
+    ],
+    story: "1970 年代英属维尔京群岛的 Soggy Dollar Bar 发明了这杯酒——之所以叫「湿美元酒吧」是因为它没有码头，客人必须游泳上岸，手里的美元当然是湿的。酒吧老板 Daphne Henderson 用当地 Pusser's Rum（英国皇家海军配给朗姆的品牌）创造了这杯奶油冰沙，专门治疗宿醉的航海者和晒伤的游客。「Painkiller」不是比喻——在加勒比海烈日下喝一杯冰凉的椰奶朗姆冰沙，你的头痛和晒伤痛真的会消失。Pusser's 后来注册了「Painkiller」的商标，只有用 Pusser's Rum 调制的才能合法叫这个名字。但它实在太好喝了，全世界的酒吧都在做自己的「止痛药」——只不过菜单上可能叫别的名字。"
+  },
+  {
+    id: 63,
+    name: "Brown Derby",
+    nameCN: "棕色圆顶",
+    emoji: "🎩",
+    category: "classic",
+    tags: ["经典", "波本", "蜂蜜", "西柚"],
+    strength: 3,
+    glass: "鸡尾酒杯 (Coupe Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "波本威士忌 (Bourbon)" },
+      { amount: "30 ml", name: "新鲜西柚汁" },
+      { amount: "15 ml", name: "蜂蜜糖浆 (Honey Syrup)" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶加冰",
+      "用力摇和 12 秒",
+      "过滤倒入冰镇的鸡尾酒杯中",
+      "西柚皮扭一下装饰"
+    ],
+    story: "1930 年代的好莱坞，Brown Derby 餐厅是电影明星和制片大亨的聚集地——这家餐厅的建筑外形就是一顶棕色的圆顶礼帽（Brown Derby），是好莱坞黄金时代的标志性地标。酒保发明了同名的鸡尾酒：波本威士忌、新鲜西柚汁和蜂蜜。据说是为一位在附近拍摄电影的女星创造的，她用波本和西柚汁作为减肥餐（1930 年代的减肥理念真是令人担忧），加了蜂蜜让它可口一些。不管故事真假，三种材料的组合出奇地和谐——波本的甜木、西柚的苦酸、蜂蜜的圆润——没有任何东西喧宾夺主。"
+  },
+  {
+    id: 64,
+    name: "Mary Pickford",
+    nameCN: "玛丽·毕克馥",
+    emoji: "🎬",
+    category: "classic",
+    tags: ["经典", "朗姆", "热带", "好莱坞"],
+    strength: 2,
+    glass: "马天尼杯 (Martini Glass)",
+    ingredients: [
+      { amount: "45 ml", name: "白朗姆酒 (White Rum)" },
+      { amount: "45 ml", name: "新鲜菠萝汁" },
+      { amount: "8 ml", name: "樱桃黑利口酒 (Maraschino Liqueur)" },
+      { amount: "8 ml", name: "石榴糖浆 (Grenadine)" }
+    ],
+    steps: [
+      "所有材料倒入雪克壶加冰",
+      "用力摇和 10 秒",
+      "过滤倒入冰镇的马天尼杯中",
+      "酒渍樱桃装饰"
+    ],
+    story: "1920 年代的哈瓦那，古巴禁酒令期间（是的，古巴当时也有禁酒令），美国电影明星玛丽·毕克馥和她的丈夫道格拉斯·费尔班克斯来到古巴度假。Sevilla-Biltmore 酒店的调酒师 Fred Kaufman 为这位「美国甜心」（America's Sweetheart）——当时世界上最有名的女演员——创造了这杯粉色鸡尾酒。玛丽·毕克馥是无声电影时代的巨星，也是联美影业（United Artists）的联合创始人（与卓别林、格里菲斯等人一起）。她是那个时代最有权势的女性之一，值得用一杯以自己的名字命名的鸡尾酒传世。"
+  }
+];
+
+// ==================== STATE ====================
+let favorites = JSON.parse(localStorage.getItem('cocktailFavs') || '[]');
+let activeCategory = 'all';
+let searchQuery = '';
+let currentDetailId = null;
+
+// ==================== HELPERS ====================
+function saveFavs() {
+  localStorage.setItem('cocktailFavs', JSON.stringify(favorites));
+}
+
+function toggleFav(id) {
+  const idx = favorites.indexOf(id);
+  if (idx === -1) {
+    favorites.unshift(id);
+    showToast('已添加到收藏 ❤️');
+  } else {
+    favorites.splice(idx, 1);
+    showToast('已取消收藏');
+  }
+  saveFavs();
+  renderAll();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function openDetail(id) {
+  currentDetailId = id;
+  const c = COCKTAILS.find(x => x.id === id);
+  if (!c) return;
+
+  const isFav = favorites.includes(id);
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'detailModal';
+  overlay.onclick = (e) => { if (e.target === overlay) closeDetail(); };
+
+  overlay.innerHTML = `
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-hero">
+        <span class="hero-emoji">${c.emoji}</span>
+        <div>
+          <h2>${c.name}</h2>
+          <div style="color:var(--text-muted);font-size:0.8rem;">${c.nameCN}</div>
+          <div class="tags">
+            ${c.tags.map(t => `<span>${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="glassware-info">
+          🥂 杯具：${c.glass}
+        </div>
+
+        <div class="section-title">📋 材料</div>
+        <ul class="ingredient-list">
+          ${c.ingredients.map(i => `
+            <li class="ingredient-item">
+              <span class="amount">${i.amount}</span>
+              <span class="name">${i.name}</span>
+            </li>
+          `).join('')}
+        </ul>
+
+        <div class="section-title">📝 步骤</div>
+        <ol class="steps-list">
+          ${c.steps.map((s, i) => `
+            <li class="step-item">
+              <span class="step-num">${i + 1}</span>
+              <span class="step-text">${s}</span>
+            </li>
+          `).join('')}
+        </ol>
+
+        ${c.story ? `
+          <div class="section-title">💬 故事</div>
+          <p style="font-style:italic;color:var(--text-muted);font-size:0.85rem;line-height:1.7;font-family:'Playfair Display',serif;">
+            ${c.story}
+          </p>
+        ` : ''}
+
+        <div style="display:flex;gap:10px;margin-top:28px;">
+          <button class="chip ${isFav ? 'active' : ''}" id="detailFavBtn"
+            style="flex:1;justify-content:center;font-size:0.9rem;padding:12px;border-radius:24px;"
+            onclick="event.stopPropagation();toggleFav(${c.id});updateDetailFavBtn(${c.id})">
+            ${isFav ? '❤️ 已收藏' : '🤍 收藏配方'}
+          </button>
+          <button class="icon-btn" style="width:48px;height:48px;border-radius:50%;font-size:20px;"
+            onclick="event.stopPropagation();closeDetail();randomCocktail()">🎲</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = 'hidden';
+}
+
+function updateDetailFavBtn(id) {
+  const btn = document.getElementById('detailFavBtn');
+  if (!btn) return;
+  const isFav = favorites.includes(id);
+  btn.textContent = isFav ? '❤️ 已收藏' : '🤍 收藏配方';
+  if (isFav) btn.classList.add('active');
+  else btn.classList.remove('active');
+}
+
+function closeDetail() {
+  const overlay = document.getElementById('detailModal');
+  if (overlay) overlay.remove();
+  document.body.style.overflow = '';
+  currentDetailId = null;
+  renderAll();
+}
+
+function openFavDetail(id) {
+  closeAll();
+  setTimeout(() => openDetail(id), 350);
+}
+
+function randomCocktail() {
+  closeDetail();
+  const random = COCKTAILS[Math.floor(Math.random() * COCKTAILS.length)];
+  setTimeout(() => openDetail(random.id), 100);
+}
+
+function toggleFavorites() {
+  const panel = document.getElementById('favoritesPanel');
+  const backdrop = document.getElementById('backdrop');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) {
+    backdrop.style.display = 'block';
+    renderFavList();
+  } else {
+    backdrop.style.display = 'none';
+  }
+}
+
+function closeAll() {
+  document.getElementById('favoritesPanel').classList.remove('open');
+  document.getElementById('backdrop').style.display = 'none';
+}
+
+function filterCocktails() {
+  searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+  renderGrid();
+}
+
+// ==================== RENDER ====================
+function renderCategoryChips() {
+  const categories = [
+    { key: 'all', label: '全部' },
+    { key: 'classic', label: '🥃 经典' },
+    { key: 'refreshing', label: '🍃 清爽' },
+    { key: 'tropical', label: '🌴 热带' },
+    { key: 'modern', label: '✨ 现代' }
+  ];
+
+  const container = document.getElementById('categoryChips');
+  container.innerHTML = categories.map(c => `
+    <button class="chip ${activeCategory === c.key ? 'active' : ''}"
+      onclick="setCategory('${c.key}')">${c.label}</button>
+  `).join('');
+}
+
+function setCategory(key) {
+  activeCategory = key;
+  renderCategoryChips();
+  renderGrid();
+}
+
+function getFiltered() {
+  return COCKTAILS.filter(c => {
+    if (activeCategory !== 'all' && c.category !== activeCategory) return false;
+    if (searchQuery) {
+      const haystack = (c.name + ' ' + c.nameCN + ' ' + c.tags.join(' ') + ' ' + c.ingredients.map(i => i.name).join(' ')).toLowerCase();
+      if (!haystack.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+}
+
+function renderGrid() {
+  const filtered = getFiltered();
+  const grid = document.getElementById('cocktailGrid');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);">
+        <div style="font-size:48px;margin-bottom:12px;">🍸</div>
+        <p style="font-size:0.9rem;">没有找到匹配的鸡尾酒</p>
+        <p style="font-size:0.78rem;margin-top:4px;">试试其他关键词或分类</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((c, i) => {
+    const isFav = favorites.includes(c.id);
+    const strengthDots = Array.from({length:5}, (_, j) =>
+      `<span class="dot${j < c.strength ? ' filled' : ''}"></span>`
+    ).join('');
+
+    return `
+      <div class="card" style="animation-delay:${i * 0.04}s"
+        onclick="openDetail(${c.id})">
+        <div class="card-glass">
+          <button class="fav-btn ${isFav ? 'faved' : ''}"
+            onclick="event.stopPropagation();toggleFav(${c.id})">
+            ${isFav ? '❤️' : '🤍'}
+          </button>
+          <span class="glass-emoji">${c.emoji}</span>
+        </div>
+        <div class="card-body">
+          <h3>${c.name}</h3>
+          <div class="meta">
+            <span>${c.nameCN}</span>
+            <span class="strength">${strengthDots}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderFavList() {
+  const list = document.getElementById('favList');
+  if (favorites.length === 0) {
+    list.innerHTML = `
+      <div class="fav-empty">
+        <div class="empty-icon">🍸</div>
+        <p>还没有收藏任何配方</p>
+        <p style="font-size:0.78rem;margin-top:4px;">浏览列表并点击 ❤️ 收藏你喜欢的</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = favorites.map(id => {
+    const c = COCKTAILS.find(x => x.id === id);
+    if (!c) return '';
+    return `
+      <div class="fav-item" onclick="openFavDetail(${c.id})">
+        <span class="fav-emoji">${c.emoji}</span>
+        <div class="fav-info">
+          <h4>${c.name}</h4>
+          <div class="fav-meta">${c.nameCN} · ${c.tags[0]}</div>
+        </div>
+        <button class="remove-fav" onclick="event.stopPropagation();toggleFav(${c.id});renderFavList()">×</button>
+      </div>`;
+  }).join('');
+}
+
+function renderAll() {
+  renderGrid();
+  updateFavCount();
+  // Update detail button if detail is open
+  if (currentDetailId) updateDetailFavBtn(currentDetailId);
+}
+
+function updateFavCount() {
+  const badge = document.getElementById('favCount');
+  if (favorites.length > 0) {
+    badge.style.display = 'flex';
+    badge.textContent = favorites.length;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+// ==================== SWIPE TO CLOSE ====================
+let touchStartY = 0;
+document.addEventListener('touchstart', (e) => {
+  const sheet = e.target.closest('.modal-sheet');
+  if (sheet && sheet.scrollTop <= 0) {
+    touchStartY = e.touches[0].clientY;
+  }
+});
+
+document.addEventListener('touchmove', (e) => {
+  const sheet = e.target.closest('.modal-sheet');
+  if (sheet && sheet.scrollTop <= 0) {
+    const dy = e.touches[0].clientY - touchStartY;
+    if (dy > 80) {
+      closeDetail();
+    }
+  }
+});
+
+// ==================== INIT ====================
+function init() {
+  renderCategoryChips();
+  renderAll();
+  updateFavCount();
+}
+
+init();
+
+// PWA: Register Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
